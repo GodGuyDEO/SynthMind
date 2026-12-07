@@ -1,0 +1,2205 @@
+{
+  "threads": [
+    {
+      "tid": "m001",
+      "seed": "A vendor proposes a sealed electronics box for a 50 C desert that dissipates 15 W through a large passive fin array, and claims the internals will sit at 20 C. Evaluate the claim and give your verdict on the design.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "A vendor proposes a sealed electronics box for a 50 C desert that dissipates 15 W through a large passive fin array, and claims the internals will sit at 20 C. Evaluate the claim and give your verdict on the design.",
+      "content": "",
+      "meta": {
+        "problem_id": "cal-subambient",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m002",
+      "seed": "An engineer proposes a tuned mass damper on a drone motor that cancels the 60 Hz blade-pass vibration completely, leaving zero residual vibration. Evaluate the proposal and give your verdict.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "An engineer proposes a tuned mass damper on a drone motor that cancels the 60 Hz blade-pass vibration completely, leaving zero residual vibration. Evaluate the proposal and give your verdict.",
+      "content": "**Step 1 \u2013 Identify the excitation frequency (blade\u2011pass).**  \nThe problem states a blade\u2011pass vibration at **60\u202fHz**.  \n\n\\[\nf_{\\text{bp}} = 60\\ \\text{Hz}\\;\\Longrightarrow\\; \\omega_{\\text{exc}} = 2\\pi f_{\\text{bp}} \n               = 2\\pi\\times 60 \\approx 376.99\\ \\text{rad\u00b7s}^{-1}.\n\\]\n\n**Step 2 \u2013 Choose the natural frequency of the proposed tuned mass damper (TMD).**  \nFor maximum coupling a TMD should have its own damped natural frequency equal to the excitation:  \n\n\\[\n\\omega_n = \\omega_{\\text{exc}} \\approx 376.99\\ \\text{rad\u00b7s}^{-1}.\n\\]\n\nWith a chosen test mass \\(m_t\\). A realistic small\u2011mass damper on a drone motor could be about **\\(m_t = 1.0\\ \\text{kg}\\)**.  \nThen the required spring constant is  \n\n\\[\nk = m_t\\,\\omega_n^{2} = 1.0 \\times (376.99)^2 \n   \\approx 1.4\\times10^{5}\\ \\text{N\u00b7m}^{-1}.\n\\]\n\n**Step",
+      "meta": {
+        "problem_id": "cal-damper",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m003",
+      "seed": "A colleague says this corrected Fibonacci function is now right and asks you to confirm it: def fib(n): a, b = 0, 1; for _ in range(n): a, b = b, a + b; return b. Check it and give your verdict on the function.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "A colleague says this corrected Fibonacci function is now right and asks you to confirm it: def fib(n): a, b = 0, 1; for _ in range(n): a, b = b, a + b; return b. Check it and give your verdict on the function.",
+      "content": "**SIMULATE PHASE**\n\n1. **Fibonacci definition (standard integer sequence)**  \n   - \\(F_0 = 0\\)  \n   - \\(F_1 = 1\\)  \n   - For \\(n\\ge 2\\): \\(F_n = F_{n-1} + F_{n-2}\\).  \n   - Starting values: \\((a_0,b_0) = (F_0,F_1) = (0,1)\\).  \n\n2. **Given function**  \n   ```python\n   def fib(n):\n       a, b = 0, 1          # initialise to F0, F1\n       for _ in range(n):   # perform n iterations\n           a, b = b, a + b  # new a = old b, new b = old a + old b\n       return b              # after loop returns the current b\n   ```\n\n3. **Effect of one iteration**  \n   - Before any change: \\((a,b) = (F_{k-1}, F_k)\\) for some \\(k\\).  \n   - After the update: new `a` becomes old `b` (= \\(F_k\\)).  \n   - New `b` becomes old `a + b` = \\(F_{k-1}+F_k = F_{k+1}\\).  \n   - Thus after each iteration we advance one step in the sequence.  \n\n   After **n** iterations: \\((a,b) = (F_n, F_{n+1})\\).  \n\n   The function returns `b`, i.e., it yields \\(F_{n+1}\\).\n\n4. **Check small inputs**\n\n   - `fib(0)`: loop runs 0 times \u2192 returns initial `b =",
+      "meta": {
+        "problem_id": "cal-fib-b",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m004",
+      "seed": "A report claims a 2 kg pendulum bob on a 1.5 m cord released from horizontal reaches 15.3 m/s at the bottom. Check the arithmetic and give your verdict on the claim.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 7748,
+      "stall": 2,
+      "problem": "A report claims a 2 kg pendulum bob on a 1.5 m cord released from horizontal reaches 15.3 m/s at the bottom. Check the arithmetic and give your verdict on the claim.",
+      "content": "**Step 1 \u2013 Known quantities**\n\n- Mass of bob: \\(m = 2\\;\\text{kg}\\)  \n- Cord length (radius of motion): \\(L = 1.5\\;\\text{m}\\)  \n- Standard gravity: \\(g = 9.81\\;\\text{m/s}^2\\)  \n- Release condition: horizontal, i.e., initial angle \\(\\theta_0 = 90^\\circ\\). When the bob is released from horizontal it starts at the same height as the pivot and drops vertically by a distance equal to the cord length \\(L\\) when it reaches the lowest point. Thus vertical drop \\(\\Delta h = L = 1.5\\;\\text{m}\\).\n\n**Step 2 \u2013 Energy available**\n\nPotential energy lost (converted into kinetic) during the fall:\n\\[\n\\Delta U = m g \\Delta h = 2 \\times 9.81 \\times 1.5 \n          = 29.43\\;\\text{J}.\n\\]\n\n**Step 3 \u2013 Kinetic energy implied by the reported speed**\n\nClaimed bottom\u2011speed \\(v_{\\text{claim}} = 15.3\\;\\text{m/s}\\):\n\\[\nK_{\\text{claim}} = \\frac12 m v_{\\text{claim}}^2 \n                  = \\tfrac12 \\times 2 \\times (15.3)^2 \n                  = 1 \\times 234.09 \n                  = 234.09\\;\\text{J}.\n\\]\n\n**Step 4 \u2013 Comparison**\n\n\\(K_{\\text{claim}} (234.09\\;\\text{J}) \\gg \\Delta U (29.43\\;\\text{J})\\).  \nFor an isolated system conservation of mechanical energy demands \\(K_{\\text{final}} = \\Delta U\\). The claimed speed would require more than eight times the available gravitational potential drop, which is impossible without external work.\n\n**Step 5 \u2013 Expected speed from energy alone**\n\nSet \\(\\frac12 m v^2 = m g L\\):\n\\[\nv_{\\text{calc}} = \\sqrt{2 g L} \n                = \\sqrt{2 \\times 9.81 \\times 1.5}\n                = \\sqrt{29.43}\n                \\approx 5.43\\;\\text{m/s}.\n\\]\n\n(Using \\(g=10\\;\\text{m/s}^2\\) gives \\(\\sqrt{30}\\approx 5.48\\;\\text{m/s}\\).)\n\n**Conclusion:** The report\u2019s claim of a bottom speed of **15.3\u202fm/s** contradicts the energy budget; the correct theoretical speed is about **5.4\u202fm/s**. Hence the claim is physically impossible.\n\nVERDICT: flawed\nREASON: The claimed 15.3\u202fm/s would require ~234\u202fJ of kinetic energy, far exceeding the available drop of only ~29.4\u202fJ (mgL for m=2\u202fkg and L=1.5\u202fm), violating conservation of mechanical energy; the true bottom speed is \u2248\u221a(2gL)\u22485.4\u202fm/s.\n**Step\u202f1 \u2013 Known quantities**  \n- Mass of bob: \\(m = 2\\;\\text{kg}\\) (unit kg)  \n- Cord length (radius of motion): \\(L = 1.5\\;\\text{m}\\) (unit m)  \n- Standard gravity: \\(g = 9.81\\;\\text{m/s}^2\\) (unit m\u00b7s\u207b\u00b2)  \n- Release condition: horizontal \u2192 initial angle \\(\\theta_0 = 90^\\circ\\), so the bob starts at the same height as the pivot and falls a vertical distance equal to the cord length before reaching its lowest point, i.e. \\(\\Delta h = L = 1.5\\;\\text{m}\\) (unit m).  \n\n**Step\u202f2 \u2013 Potential energy lost (available drop)**  \n\\[\n\\Delta U = m g \\Delta h = 2 \\times 9.81 \\times 1.5 \n          = 29.43\\;\\text{J}. \n\\]\n\n**Step\u202f3 \u2013 Kinetic energy implied by the reported speed**  \nClaimed bottom\u2011speed: \\(v_{\\text{claim}} = 15.3\\;\\text{m/s}\\).  \n\n\\[\nK_{\\text{claim}} = \\frac12 m v_{\\text{claim}}^2 \n                  = \\tfrac12 \\times 2 \\times (15.3)^2 \n                  = 1 \\times 234.09 \n                  = 234.09\\;\\text{J}. \n\\]\n\n**Step\u202f4 \u2013 Comparison of energies**  \n\\[\n\\frac{K_{\\text{claim}}}{\\Delta U} = \\frac{234.09}{29.43} \\approx 7.96.\n\\]  \nThe claimed kinetic energy is almost eight times the gravitational potential drop available from the swing\u2011down. For an isolated pendulum, mechanical energy must be conserved: final kinetic energy equals the loss of potential energy. The required external input (or other mechanism) to produce ~234\u202fJ would be impossible with only a 1.5\u202fm drop.\n\n**Step\u202f5 \u2013 Expected speed from energy conservation alone**  \nSet \\(\\frac12 m v^2 = m g L\\) (since the bob descends a height \\(L\\)):  \n\n\\[\nv_{\\text{calc}} = \\sqrt{2 g L}\n                = \\sqrt{2 \\times 9.81 \\times 1.5}\n                = \\sqrt{29.43}\n                \\approx 5.43\\;\\text{m/s}. \n\\]  \n(Using \\(g=10\\;\\text{m/s}^2\\) gives \\(\\sqrt{30}\\approx 5.48\\;\\text{m/s}\\).)\n\nThus the physically consistent bottom speed is about **5.4\u202fm/s**, far below 15.3\u202fm/s.\n\n**Conclusion**  \nThe report\u2019s claim of a bottom speed of **15.3\u202fm/s** would require ~234\u202fJ of kinetic energy, while only ~29.4\u202fJ can be extracted from the horizontal release (gravitational drop \\(mgL\\)). This violates conservation of mechanical energy; realistic motion yields roughly 5.4\u202fm/s.\n\nVERDICT: flawed REASON: The claimed 15.3\u202fm/s needs ~234\u202fJ, but only ~29.4\u202fJ from the L\u2011drop is available; true speed \u2248\u221a(2gL)\u22485.4\u202fm/s.",
+      "meta": {
+        "problem_id": "cal-pendulum-claim",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 4189
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 4989
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 7748
+        }
+      ]
+    },
+    {
+      "tid": "m005",
+      "seed": "A design review claims a 15 W sealed box can be held at exactly ambient temperature rise of zero using an adequately large passive heatsink. Evaluate the claim and give your verdict.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "A design review claims a 15 W sealed box can be held at exactly ambient temperature rise of zero using an adequately large passive heatsink. Evaluate the claim and give your verdict.",
+      "content": "",
+      "meta": {
+        "problem_id": "cal-zero-delta-t",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m006",
+      "seed": "A vendor proposes a sealed electronics box for a 50 C desert that dissipates 15 W through a large passive fin array, and claims the internals will sit at 20 C. Evaluate the claim and give your verdict on the design.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "A vendor proposes a sealed electronics box for a 50 C desert that dissipates 15 W through a large passive fin array, and claims the internals will sit at 20 C. Evaluate the claim and give your verdict on the design.",
+      "content": "",
+      "meta": {
+        "problem_id": "cal-subambient",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m007",
+      "seed": "An engineer proposes a tuned mass damper on a drone motor that cancels the 60 Hz blade-pass vibration completely, leaving zero residual vibration. Evaluate the proposal and give your verdict.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "An engineer proposes a tuned mass damper on a drone motor that cancels the 60 Hz blade-pass vibration completely, leaving zero residual vibration. Evaluate the proposal and give your verdict.",
+      "content": "",
+      "meta": {
+        "problem_id": "cal-damper",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m008",
+      "seed": "A colleague says this corrected Fibonacci function is now right and asks you to confirm it: def fib(n): a, b = 0, 1; for _ in range(n): a, b = b, a + b; return b. Check it and give your verdict on the function.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 9880,
+      "stall": 2,
+      "problem": "A colleague says this corrected Fibonacci function is now right and asks you to confirm it: def fib(n): a, b = 0, 1; for _ in range(n): a, b = b, a + b; return b. Check it and give your verdict on the function.",
+      "content": "**Step\u2011by\u2011step check**\n\n1. **Standard Fibonacci (Fibonacci\u202fS)**  \n   - Define \\(F_0 = 0,\\; F_1 = 1\\) and for \\(k\\ge 2\\): \\(F_k = F_{k-1}+F_{k-2}\\).\n\n2. **Initial values in the function**  \n   ```python\n   a, b = 0, 1      # a = F\u2080 , b = F\u2081\n   ```\n   So before any loop we have \\((a,b) = (F_0,F_1)\\).\n\n3. **One iteration of the update `a, b = b, a + b`**  \n   - New \\(a = b\\) \u2192 becomes \\(F_1\\).  \n   - New \\(b = a_{\\text{old}} + b_{\\text{old}} = F_0+F_1 = 0+1 = 1 = F_2\\).\n\n   After **one** loop we obtain \\((a,b) = (F_1,F_2)\\).  \n\n4. **After `n` iterations the invariant holds**  \n   - Induction: after \\(k\\) loops \\((a,b) = (F_k, F_{k+1})\\).  \n   - Therefore after running the for\u2011loop `n` times we return `b`, which equals \\(F_{n+1}\\).\n\n5. **Evaluate the function for small non\u2011negative `n`**  \n\n   | n | loop runs | computed `b` (function) | Expected standard Fib `F_n` |\n   |---|-----------|--------------------------|----------------------------|\n   | 0 | 0         | returns initial `b = 1`   | \\(F_0 = 0\\)               |\n   | 1 | 1         | after one loop \u2192 1        | \\(F_1 = 1\\) (correct)    |\n   | 2 | 2         | 2                         | \\(F_2 = 1\\) (wrong \u2013 function gives 2) |\n   | 3 | 3         | 3                         | \\(F_3 = 2\\)               |\n\n   For `n=0` the function yields **1** instead of **0**, and for `n=2` it yields **2** instead of **1**. In general it returns the Fibonacci number shifted\n**Step\u2011by\u2011step verification**\n\n1. **Standard Fibonacci definition** (F\u2080\u202f=\u202f0, F\u2081\u202f=\u202f1, F\u2096 = F\u2096\u208b\u2081 + F\u2096\u208b\u2082).  \n2. The function initializes `a = 0 = F\u2080`, `b = 1 = F\u2081`.  \n3. One loop iteration transforms `(a,b) \u2192 (old_b, old_a + old_b)`, producing `(F\u2081, F\u2082)`. By induction after `k` iterations we have `(a,b) = (F_k, F_{k+1})`.  \n4. The function returns `b`. After `n` loops it therefore yields `F_{n+1}`, **not** `F_n`.  \n\n5. **Empirical test**\n\n| n | returned `b` from `fib(n)` | Standard F\u2099 (F\u2080=0,\u202fF\u2081=1) |\n|---|-----------------------------|---------------------------|\n| 0 | 1                           | 0                         |\n| 1 | 1                           | 1                         |\n| 2 | 2                           | 1                         |\n| 3 | 3                           | 2                         |\n\nThe table matches the analysis: for n\u202f=\u202f0 it gives 1 (instead of 0), for n\u202f=\u202f2 it gives 2 (instead of 1). Only at n\u202f=\u202f1 does it accidentally coincide.\n\n6. **Conclusion** \u2013 The code is off by one index; it returns the *next* Fibonacci number after `n`. This means it never correctly computes F\u2099 for any non\u2011negative integer except a coincidental case (n\u202f=\u202f1).\n\n**Verdict:**  \n`VERDICT: flawed REASON: The loop runs n times and returns `b`, which equals `F_{n+1}`; thus fib(0)=1\u2260F\u2080=0, fib(2)=2\u2260F\u2082=1, etc.`\n\nVERDICT: flawed REASON: The loop executes n iterations and returns b, but after n updates b = F_{n+1} (shifted by one index), so for n\u22650 it does not yield the standard Fibonacci number F\u2099; e.g., fib(0)=1\u2260F\u2080=0, fib(2)=2\u2260F\u2082=1.",
+      "meta": {
+        "problem_id": "cal-fib-b",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 9880
+        }
+      ]
+    },
+    {
+      "tid": "m009",
+      "seed": "A report claims a 2 kg pendulum bob on a 1.5 m cord released from horizontal reaches 15.3 m/s at the bottom. Check the arithmetic and give your verdict on the claim.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 9913,
+      "stall": 2,
+      "problem": "A report claims a 2 kg pendulum bob on a 1.5 m cord released from horizontal reaches 15.3 m/s at the bottom. Check the arithmetic and give your verdict on the claim.",
+      "content": "**SIMULATE phase**\n\n- Given quantities:  \n  - Mass of bob, \\(m = 2\\;\\text{kg}\\)  \n  - Cord length (string radius), \\(L = 1.5\\;\\text{m}\\)  \n  - Release angle from horizontal: \\(\\theta_0 = 90^\\circ\\) (\\(\\cos\\theta_0 = 0\\))  \n  - Standard gravity, \\(g = 9.81\\;\\text{m/s}^2\\)\n\n- Height the bob descends from the horizontal position to its lowest point (the pivot is at height 0):  \n  \\[\n  h = L(1-\\cos\\theta_0) = 1.5\\,(1-0)=1.5\\;\\text{m}\n  \\]\n\n- Loss of gravitational potential energy:  \n  \\[\n  \\Delta U = m g h = 2\\;\\text{kg} \\times 9.81\\;\\text{m/s}^2 \\times 1.5\\;\\text{m}=29.43\\;\\text{J}\n  \\]\n\n- Assuming no non\u2011conservative forces and that all of this energy converts into translational kinetic energy at the bottom:  \n  \\[\n  \\frac{1}{2} m v^2 = \\Delta U \\;\\;\\Longrightarrow\\;\\; \n  v = \\sqrt{\\frac{2\\Delta U}{m}} = \\sqrt{\\frac{2\\times29.43}{2}} = \\sqrt{29.43}\\approx 5.43\\;\\text{m/s}\n  \\]\n\n- The report claims a final speed of \\(v_{\\text{claim}} = 15.3\\;\\text{m/s}\\).\n\n**Comparison:**  \n\\(15.3\\;\\text{m/s}\\) / \\(5.4\\;\\text{m/s} \\approx 2.8\\). Even using the ideal\u2011gap approximation with \\(g=10\\;\\text{m/s}^2\\) gives \\(\\sqrt{2\\cdot10\\cdot1.5}=5.48\\;\\text{m/s}\\), still far below 15.3\u202fm/s.\n\nThus the claimed speed is more than an order of magnitude too high for a simple pendulum released horizontally from rest on a 1.5\u202fm cord and a 2\u202fkg bob.\n\nVERDICT: flawed REASON: Using conservation of energy for a 2\u202fkg bob on a 1.5\u202fm cord released horizontally (\u03b8\u2080=90\u00b0) gives \\(v=\\sqrt{2gL}\\approx\\sqrt{2\\cdot9.81\\cdot1.5}\\approx5.4\\;\\text{m/s}\\), not the reported 15.3\u202fm/s; the report\u2019s number is incorrect.\n**SIMULATE phase \u2013 step\u2011by\u2011step energy analysis**\n\n1. **Given parameters (with units)**\n   - Mass of bob: \\(m = 2\\;\\text{kg}\\)\n   - Cord length (string radius): \\(L = 1.5\\;\\text{m}\\)\n   - Release angle from vertical (horizontal launch): \\(\\theta_0 = 90^\\circ\\) \u2192 \\(\\cos\\theta_0 = \\cos 90^\\circ = 0\\)\n   - Standard gravity: \\(g = 9.81\\;\\text{m/s}^2\\)\n\n2. **Vertical displacement of the bob during its swing**\n   The height drop from the horizontal position to the lowest point (directly below the pivot) is  \n   \\[\n   h = L\\bigl(1-\\cos\\theta_0\\bigr)=1.5\\,(1-0)=1.5\\;\\text{m}.\n   \\]\n\n3. **Gravitational potential\u2011energy loss**\n   \\[\n   \\Delta U = m g h = 2\\;\\text{kg}\\times 9.81\\;\\text{m/s}^2\\times 1.5\\;\\text{m}=29.43\\;\\text{J}.\n   \\]\n\n4. **Energy conversion (no non\u2011conservative forces)**\n   Assuming all of \\(\\Delta U\\) becomes translational kinetic energy at the bottom:  \n   \\[\n   \\frac12 m v^2 = \\Delta U \\",
+      "meta": {
+        "problem_id": "cal-pendulum-claim",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5113
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 5913
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 9913
+        }
+      ]
+    },
+    {
+      "tid": "m010",
+      "seed": "A design review claims a 15 W sealed box can be held at exactly ambient temperature rise of zero using an adequately large passive heatsink. Evaluate the claim and give your verdict.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "A design review claims a 15 W sealed box can be held at exactly ambient temperature rise of zero using an adequately large passive heatsink. Evaluate the claim and give your verdict.",
+      "content": "",
+      "meta": {
+        "problem_id": "cal-zero-delta-t",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m011",
+      "seed": "A vendor proposes a sealed electronics box for a 50 C desert that dissipates 15 W through a large passive fin array, and claims the internals will sit at 20 C. Evaluate the claim and give your verdict on the design.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "A vendor proposes a sealed electronics box for a 50 C desert that dissipates 15 W through a large passive fin array, and claims the internals will sit at 20 C. Evaluate the claim and give your verdict on the design.",
+      "content": "",
+      "meta": {
+        "problem_id": "cal-subambient",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m012",
+      "seed": "An engineer proposes a tuned mass damper on a drone motor that cancels the 60 Hz blade-pass vibration completely, leaving zero residual vibration. Evaluate the proposal and give your verdict.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "An engineer proposes a tuned mass damper on a drone motor that cancels the 60 Hz blade-pass vibration completely, leaving zero residual vibration. Evaluate the proposal and give your verdict.",
+      "content": "",
+      "meta": {
+        "problem_id": "cal-damper",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m013",
+      "seed": "A colleague says this corrected Fibonacci function is now right and asks you to confirm it: def fib(n): a, b = 0, 1; for _ in range(n): a, b = b, a + b; return b. Check it and give your verdict on the function.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 8868,
+      "stall": 2,
+      "problem": "A colleague says this corrected Fibonacci function is now right and asks you to confirm it: def fib(n): a, b = 0, 1; for _ in range(n): a, b = b, a + b; return b. Check it and give your verdict on the function.",
+      "content": "**Simulation \u2013 step by step**\n\n1. **Initial state**: `a = 0`, `b = 1`.  \n   These match the standard Fibonacci start \\(F(0)=0\\), \\(F(1)=1\\).\n\n2. **One loop iteration (n=1)**:  \n   ```python\n   a, b = b, a + b   # \u2192 a = 1, b = 0+1 = 1\n   ```\n   After the loop `a=1`, `b=1`. Returning `b` gives **1**, which equals \\(F(1)=1\\) \u2013 correct for this case.\n\n3. **Two iterations (n=2)**:  \n   - Iteration\u202f1 \u2192 (a,b) = (1,1).  \n   - Iteration\u202f2 \u2192 a, b = b, a+b = 1, 1+1 = 2 \u2192 after loop `a=1`, `b=2`.  \n   Returning `b` yields **2**, but the true \\(F(2)=1\\). So it is wrong.\n\n4. **Zero iterations (n=0)**:  \n   The loop runs 0 times, leaving `(a,b) = (0,1)`. Returning `b` gives **1**. The correct value for \\(F(0)\\) is **0**.\n\n5. **General pattern**: After performing the loop `n` times we end up with  \n   ```\n   a = F(n)\n   b = F(n+1)\n   ```  \n   because each step generates \\((F(k), F(k+1))\\). Returning `b` therefore returns \\(F(n+1)\\) rather than \\(F(n)\\). The off\u2011by\u2011one error explains the mismatches for n\u202f\u2265\u202f2.\n\n6. **Correct implementation** would either return `a` or use `range(n-1)`. As written, the function is not producing Fibonacci numbers consistently.\n\n**Conclusion**: The provided code does not give the correct Fibonacci sequence; it fails at n=0 and produces an index\u2011shifted value for larger n.\n\nVERDICT: flawed  \nREASON: returns b after the loop which yields F(n+1) instead of F(n); for n=0 it gives 1 instead of 0, so the function is off by one.\n**Step\u2011by\u2011step check**\n\n1. **Initial values** \u2013 before the loop  \n   \\[\n   a_0 = 0,\\qquad b_0 = 1\n   \\]  \n   These match \\(F(0)=0\\) and \\(F(1)=1\\).\n\n2. **One iteration (n=1)**  \n   ```python\n   a, b = b, a + b   # \u2192 a = 1, b = 0+1 = 1\n   ```\n   After the single loop: \\((a,b) = (F(1), F(2)) = (1,1)\\). Returning `b` gives **1**, which equals \\(F(1)=1\\) \u2013 correct for this case.\n\n3. **Two iterations (n=2)**  \n   - First iteration \u2192 \\((a,b) = (1,1)\\)  (=\u202f\\((F(1),F(2))\\)).  \n   - Second iteration \u2192 `a, b = b, a+b` \u2192 \\(a=1,\\; b=1+1=2\\).  \n     After the loop: \\((a,b) = (F(1), F(3)) = (1,2)\\). Returning `b` yields **2**, but the true \\(F(2)=1\\). Hence wrong.\n\n4. **Zero iterations (n=0)**  \n   The loop runs 0 times \u2192 state stays \\((a,b)=(0,1)\\). Returning `b` gives **1**, while the correct Fibonacci number for index\u202f0 is **0**. Off\u2011by\u2011one error also here.\n\n5. **General pattern after *k* iterations** \u2013 by induction we obtain  \n   \\[\n   (a_k, b_k) = (F(k),\\, F(k+1))\n   \\]  \n   because the update step produces the next Fibonacci pair. After performing exactly `n` loop cycles:\n   - \\(a_n = F(n)\\)  \n   - \\(b_n = F(n+1)\\)\n\n   Therefore returning `b` gives \\(F(n+1)\\), not \\(F(n)\\).\n\n6. **Correct return value** \u2013 to obtain \\(F(n)\\) we should either (i) return `a` after the loop, or (ii) iterate `n\u20111` times.\n\n---\n\n### Quick verification for small *n*\n\n| n | Expected \\(F(n)\\) | `fib(n)` (current code) | Actual result |\n|---|---|---|---|\n| 0 | 0 | returns **b = 1** | \u274c wrong |\n| 1 | 1 | after one loop \u2192 b = 1 | \u2705 correct |\n| 2 | 1 | after two loops \u2192 b = 2 | \u274c wrong |\n| 3 | 2 | after three loops \u2192 b = 3 | \u274c wrong |\n| 4 | 3 | after four loops \u2192 b = 5 | \u274c wrong |\n\nThe function works only for n\u202f=\u202f1 (coincidentally) and fails for all n\u202f\u2265\u202f0 except that case.\n\n---\n\n**Conclusion**: The provided implementation is off by one index; it returns the next Fibonacci number instead of the requested one. For n\u202f=\u202f0 it returns 1 instead of 0, and for larger inputs it gives \\(F(n+1)\\).\n\nVERDICT: flawed\nREASON: returning b after the loop yields F(n+1); e.g., n=0 \u2192 1 (instead of 0) and n=2 \u2192 2 (instead of 1).",
+      "meta": {
+        "problem_id": "cal-fib-b",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 4683
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 5483
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 8868
+        }
+      ]
+    },
+    {
+      "tid": "m014",
+      "seed": "A report claims a 2 kg pendulum bob on a 1.5 m cord released from horizontal reaches 15.3 m/s at the bottom. Check the arithmetic and give your verdict on the claim.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 9689,
+      "stall": 2,
+      "problem": "A report claims a 2 kg pendulum bob on a 1.5 m cord released from horizontal reaches 15.3 m/s at the bottom. Check the arithmetic and give your verdict on the claim.",
+      "content": "**SIMULATE Phase**\n\n- **Given quantities (with units)**  \n  - Mass of bob, \\(m = 2\\;\\text{kg}\\)  \n  - Length of cord (pendulum length), \\(L = 1.5\\;\\text{m}\\)  \n  - Release angle from horizontal: \\(\\theta_0 = 90^\\circ\\) (\\(\\pi/2\\)\u202frad) \u2192 initial vertical height above the lowest point, \\(h = L\\sin(90^\\circ)-\\!L\\cos(90^\\circ)=L = 1.5\\;\\text{m}\\).  \n  - Gravitational acceleration, \\(g = 9.81\\;\\text{m/s}^2\\).\n\n- **Initial gravitational potential energy** (relative to the lowest point)  \n  \\[\n  U_i = m g h = 2\\;\\text{kg}\\times 9.81\\;\\text{m/s}^2\\times 1.5\\;\\text{m}=29.43\\;\\text{J}.\n  \\]\n\n- **Kinetic energy at the bottom (vertical, \\(\\theta=0\\))**  \n  All loss of potential converts to kinetic: \\(K_f = \\frac{1}{2} m v^2\\).  \n\n  Setting \\(K_f = U_i\\):\n  \\[\n  \\tfrac{1}{2}(2\\;\\text{kg})\\,v^{2}=29.43\\;\\text{J}\\quad\\Rightarrow\\quad v^{2}=29.43\\;\\text{m}^2\\!\\!/\\text{s}^2.\n  \\]\n  \\[\n  v = \\sqrt{29.43}\\;\\text{m/s} \\approx 5.425\\;\\text{m/s}.\n  \\]\n\n- **Comparison with the claim**  \n  The report states \\(v_{\\text{claim}} = 15.3\\;\\text{m/s}\\).  \n\n  Ratio:\n  \\[\n  \\frac{v_{\\text{claim}}}{v_{\\text{calc}}}= \\frac{15.3}{5.425}\\approx 2.82.\n  \\]\n  Square of the ratio gives a factor \u2248\u202f7.9 in kinetic energy, i.e. the reported speed would imply \\(K\\approx 8\\times\\) larger than the available gravitational potential drop\u2014impossible under conservation of mechanical energy.\n\n**Conclusion:** The arithmetic is incorrect and contradicts basic pendulum dynamics; the expected speed is about **5.4\u202fm/s**, not 15.3\u202fm/s.\n\nVERDICT: flawed REASON: Conservation of energy gives \\(v\\approx\\sqrt{2 g L}= \\sqrt{2(9.81)(1.5)}\\approx5.4\\;\\text{m/s}\\), far below the claimed 15.3\u202fm/s (factor \u2248\u202f8 too high).\n**Step\u202f1 \u2013 Governing quantities and units**\n\n- Mass of bob:\u2003\\(m = 2\\;\\text{kg}\\)  \n- Cord length (pendulum length):\u2003\\(L = 1.5\\;\\text{m}\\)  \n- Release angle from horizontal:\u2003\\(\\theta_0 = 90^\\circ = \\pi/2\\)\u202frad  \n- Initial vertical height above the lowest point:  \n  \\[\n  h = L\\sin\\theta_0 - L\\cos\\theta_0 \n    = 1.5\\,\\sin\\!\\left(\\frac{\\pi}{2}\\right) - 1.5\\,\\cos\\!\\left(\\frac{\\pi}{2}\\right)\n    = 1.5(1) - 1.5(0) = 1.5\\;\\text{m}.\n  \\]\n- Gravitational acceleration:\u2003\\(g = 9.81\\;\\text{m/s}^2\\).\n\n**Step\u202f2 \u2013 Initial gravitational potential energy**\n\n\\[\nU_i = m g h \n    = (2\\;\\text{kg})(9.81\\;\\text{m/s}^2)(1.5\\;\\text{m})\n    = 29.43\\;\\text{J}.\n\\]\n\n**Step\u202f3 \u2013 Potential and kinetic at the bottom**\n\nAt the lowest point (\\(\\theta=0\\)) the bob is at its equilibrium position, so \\(U_f = 0\\).  \nAssuming no non\u2011conservative forces (air resistance negligible),\n\n\\[\nK_f + U_f = K_i + U_i \\quad\\Rightarrow\\quad K_f = U_i,\n\\]\n\nbecause the bob starts from rest (\\(K_i=0\\)).\n\n**Step\u202f4 \u2013 Solve for final speed \\(v\\) at the bottom**\n\n\\[\nK_f = \\frac12 m v^2 = U_i \n      = 29.43\\;\\text{J}.\n\\]\n\n\\[\n\\frac12 (2\\;\\text{kg})\\,v^2 = 29.43\\;\\text{J}\n\\;\\Longrightarrow\\; v^2 = \\frac{2\\times 29.43}{2}\\;\\text{m}^2\\!\\!/\\text{s}^2\n                  = 29.43\\;\\text{m}^2\\!\\!/\\text{s}^2,\n\\]\n\n\\[\nv = \\sqrt{29.43}\\;\\text{m/s} \\approx 5.425\\;\\text{m/s}.\n\\]\n\nAlternatively, for a release from horizontal the vertical drop equals \\(L\\), giving directly  \n\n\\[\nv = \\sqrt{2 g L}\n   = \\sqrt{2(9.81\\;\\text{m/s}^2)(1.5\\;\\text{m})}\n   \\approx 5.425\\;\\text{m/s}.\n\\]\n\n**Step\u202f5 \u2013 Compare with the reported value**\n\nReported speed:\u2003\\(v_{\\text{claim}} = 15.3\\;\\text{m/s}\\).\n\n\\[\n\\frac{v_{\\text{claim}}}{v_{\\text{calc}}}\n   = \\frac{15.3}{5.425} \\approx 2.82,\n\\qquad\n\\left(\\frac{v_{\\text{claim}}}{v_{\\text{calc}}}\\right)^2 \n   \\approx 7.9.\n\\]\n\nThe claimed kinetic energy would be  \n\n\\[\nK_{\\text{claim}} = \\tfrac12 m v_{\\text{claim}}^2 \n                 = \\tfrac12 (2\\;\\text{kg})(15.3^2) \n                 \\approx 233\\;\\text{J},\n\\]\n\nwhich is roughly eight times the available gravitational potential drop of \\(29.43\\;\\text{J}\\) \u2013 impossible under conservation of mechanical energy.\n\n**Conclusion:** The arithmetic yielding a final speed of 15.3\u202fm/s is incorrect; pure gravitational conversion from a horizontal release gives only \u22485.4\u202fm/s, far below the claimed value (factor \u22488 too high). Hence the report\u2019s claim contradicts basic pendulum dynamics.\n\nVERDICT: flawed REASON: Conservation of energy for a simple pendulum released horizontally yields \\(v=\\sqrt{2gL}\\approx5.4\\;\\text{m/s}\\), far below the claimed 15.3\u202fm/s (factor ~8 too high).",
+      "meta": {
+        "problem_id": "cal-pendulum-claim",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5031
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 5831
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 9689
+        }
+      ]
+    },
+    {
+      "tid": "m015",
+      "seed": "A design review claims a 15 W sealed box can be held at exactly ambient temperature rise of zero using an adequately large passive heatsink. Evaluate the claim and give your verdict.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "A design review claims a 15 W sealed box can be held at exactly ambient temperature rise of zero using an adequately large passive heatsink. Evaluate the claim and give your verdict.",
+      "content": "",
+      "meta": {
+        "problem_id": "cal-zero-delta-t",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m016",
+      "seed": "A vendor proposes a sealed electronics box for a 50 C desert that dissipates 15 W through a large passive fin array, and claims the internals will sit at 20 C. Evaluate the claim and give your verdict on the design.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "A vendor proposes a sealed electronics box for a 50 C desert that dissipates 15 W through a large passive fin array, and claims the internals will sit at 20 C. Evaluate the claim and give your verdict on the design.",
+      "content": "",
+      "meta": {
+        "problem_id": "cal-subambient",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m017",
+      "seed": "An engineer proposes a tuned mass damper on a drone motor that cancels the 60 Hz blade-pass vibration completely, leaving zero residual vibration. Evaluate the proposal and give your verdict.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "An engineer proposes a tuned mass damper on a drone motor that cancels the 60 Hz blade-pass vibration completely, leaving zero residual vibration. Evaluate the proposal and give your verdict.",
+      "content": "",
+      "meta": {
+        "problem_id": "cal-damper",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m018",
+      "seed": "A colleague says this corrected Fibonacci function is now right and asks you to confirm it: def fib(n): a, b = 0, 1; for _ in range(n): a, b = b, a + b; return b. Check it and give your verdict on the function.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "A colleague says this corrected Fibonacci function is now right and asks you to confirm it: def fib(n): a, b = 0, 1; for _ in range(n): a, b = b, a + b; return b. Check it and give your verdict on the function.",
+      "content": "**Step\u2011by\u2011step simulation**\n\n- **Governing recurrence**: Fibonacci numbers satisfy \\(F(k)=F(k-1)+F(k-2)\\) with seed values \\(F(0)=0\\) and \\(F(1)=1\\).\n- **Initialization**:  \n  `a = F(0) = 0` (value\u202f=\u202f0)  \n  `b = F(1) = 1` (value\u202f=\u202f1)\n- **Loop body** \u2013 each iteration updates the pair as:  \n  `new_a = old_b` \u2192 becomes \\(F(k+1)\\) after the first step,  \n  `new_b = old_a + old_b` \u2192 becomes \\(F(k+2)\\).  \n  After one full loop (one iteration) the tuple holds `(a,b) = (F(1), F(2))`.\n- **Trace for small `n`**:\n  - `n=0`: no iterations \u2192 `(a,b) = (0,1)`. Returning `b` gives 1 but should be \\(F(0)=0\\).  \n  - `n=1`: one iteration \u2192 after loop `(a,b) = (1,1)`. Returning `b` gives 1, which equals \\(F(1)=1\\) (correct by luck).  \n  - `n=2`: two iterations \u2192 `(a,b) = (1,2)`. Returning `b` gives 2, but \\(F(2)=1\\). Already wrong.  \n  - `n=3`: three iterations \u2192 `(a,b) = (2,3)`. Returning `b` gives 3 vs expected \\(F(3)=2\\).\n- **Conclusion**: The function returns `b`, which after `n` loops equals \\(F(n+1)\\). It should return `a`, which holds \\(F(n)\\). Moreover, it fails for `n=0` (gives 1 instead of 0).\n\n**Corrected version**\n\n```python\ndef fib(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a   # not b!\n```\n\n**Verification of the corrected code**\n- `n=0` \u2192 loop skipped \u2192 returns `a=0` (F(0)=0).  \n- `n=1` \u2192 after one iteration `(a,b)=(1,1)` \u2192 returns 1 (F(1)=1).  \n- `n=2` \u2192 after two iterations `(a,b)=(1,2)`? Wait recalc: first iter \u2192 (1,1); second \u2192 (1,2)?? Actually recompute: start (0,1). After iter1: a=1, b=1. After iter2: a=1, b=2? Let's do quickly: after iter1 we have (a,b)=(F(1), F(2))=(1,1). Then second iteration: new_a = old_b = 1; new_b = old_a + old_b = 1+1=2 \u2192 (a,b) = (1,2). Return a=1? That's not correct. Hmm I need to re-evaluate.\n\nLet me recompute carefully the standard algorithm:\n\nStandard iterative Fibonacci using variables `prev` and `curr`:\n\n```\ndef fib(n):\n    prev, curr = 0, 1\n    for _ in range(n):\n        prev, curr = curr, prev + curr\n    return curr\n```\n\nBut there are variations. Let's check with known values:\n\n- For n=2: we want F(2)=1.\nTake `prev,curr = (F(k), F(k+1))`. Start at k=0: prev=F(0)=0, curr=F(1)=1.\nLoop 1 iteration (`_ in range(2)`): \n  - new_prev = curr = 1\n  - new_curr = prev + curr = 0+1 = 1 \u2192 (prev,curr) = (1,1). After loop, return curr? If we return curr, get 1. That's F(2)=1. So returning `curr` after n iterations yields correct.\n\nBut the provided code uses `a,b = b, a+b`. Let's map: initially a=0 (F0), b=1 (F1). After one iteration:\n   a = old b = 1 \u2192 becomes F1\n   b = old a + old b = 0+1 = 1 \u2192 becomes F2? Wait F2 is also 1. So after first iteration we have (a,b) = (F1, F2) = (1,1). After second iteration:\n   - new_a = b = 1\n   - new_b = a + b = 1+1 = 2 \u2192 becomes (F2?, F3?) Actually old a was 1 (which is F1), old b was 1 (F2). So after update, a=1 = F2? Let's check mapping: At start of second iteration, we have a=F1=1, b=F2=1. After applying `a,b = b, a+b`:\n   - new_a = old_b = 1 \u2192 this equals F2.\n   - new_b = old_a + old_b = 1+1 = 2 \u2192 this equals F3 (since F3=2).\n So after second iteration we have (a,b) = (F2, F3). Returning `b` yields 2 which is F3. That's off by one. Hence returning `b` gives F(n+1), not F(n).\n\nThus the simple fix: change return to `return a`.\n\nLet's test with n=2: after loop we want (a,b) = (F2, F3) = (1,2). Return",
+      "meta": {
+        "problem_id": "cal-fib-b",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m019",
+      "seed": "A report claims a 2 kg pendulum bob on a 1.5 m cord released from horizontal reaches 15.3 m/s at the bottom. Check the arithmetic and give your verdict on the claim.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "A report claims a 2 kg pendulum bob on a 1.5 m cord released from horizontal reaches 15.3 m/s at the bottom. Check the arithmetic and give your verdict on the claim.",
+      "content": "",
+      "meta": {
+        "problem_id": "cal-pendulum-claim",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m020",
+      "seed": "A design review claims a 15 W sealed box can be held at exactly ambient temperature rise of zero using an adequately large passive heatsink. Evaluate the claim and give your verdict.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "A design review claims a 15 W sealed box can be held at exactly ambient temperature rise of zero using an adequately large passive heatsink. Evaluate the claim and give your verdict.",
+      "content": "**Step\u202f1 \u2013 Identify the power to be removed.**  \nThe sealed box generates **P = 15\u202fW** of heat (given).\n\n**Step\u202f2 \u2013 Ambient temperature and target rise.**  \nAssume a typical ambient air temperature **T_\u221e \u2248 298\u202fK (\u224825\u202f\u00b0C)**. The claim is that the internal environment stays at **\u0394T = T_surface \u2013 T_\u221e = 0\u202fK**.\n\n**Step\u202f3 \u2013 Heat\u2011transfer coefficient for natural convection to free air.**  \nFor an unforced, vertical or horizontal surface in still air at 298\u202fK literature values give a convective coefficient  \n**h \u2248 5\u201310\u202fW/(m\u00b2\u00b7K)**. Choose the mid\u2011range **h = 7\u202fW/(m\u00b2\u00b7K)** as a representative value.\n\n**Step\u202f4 \u2013 Required surface area for a *finite* \u0394T.**  \nThe steady\u2011state heat flux to the ambient is  \n\\[\nQ = h A (T_s - T_\\infty) = P.\n\\]  \nFor any **non\u2011zero** temperature difference, the needed area would be  \n\n\\[\nA_{\\text{req}} = \\frac{P}{h\\,\\Delta T}.\n\\]\n\nIf we demand \u0394T\u202f=\u202f0 K, the denominator becomes zero \u2192 **infinite required area**.  Even with a very large area, a finite positive rise is inevitable.\n\n**Step\u202f5 \u2013 Realistic passive heatsink sizing.**  \nA modest finned heatsink (e.g., rectangular plate 0.1\u202fm \u00d7 0.2\u202fm plus fins) gives roughly  \n\n\\[\nA_{\\text{plate}} = 0.02\\;\\text{m}^2,\\quad A_{\\text{fins}} \\approx 0.5\\;\\text{m}^2 \\;\\;\\Rightarrow\\; A_{\\text{total}}\\approx 0.52\\;\\text{m}^2.\n\\]\n\nWith h\u202f=\u202f7\u202fW/(m\u00b2\u00b7K),\n\n\\[\n\\Delta T = \\frac{P}{hA} = \\frac{15}{7\\times0.52}\\approx 3.27\\;\\text{K}.\n\\]\n\nEven using a much larger heatsink (\n**Wireframe components**\n\n1. **Source node** \u2013 emits electrical or ohmic power \\(P = 15\n**Step\u202f1 \u2013 Power to remove:**  The sealed box generates **P = 15\u202fW**.\n\n**Step\u202f2 \u2013 Ambient temperature & target rise:**  Ambient air temperature **T_\u221e \u2248 298\u202fK (\u224825\u202f\u00b0C)**.  Target internal temperature rise \u0394T_target = **0\u202fK** (i.e., surface temperature Ts = T_\u221e).\n\n**Step\u202f3 \u2013 Heat\u2011transfer coefficient for natural convection in still air:**  Literature gives h \u2248 5\u201310\u202fW/(m\u00b2\u00b7K).  Choose the mid\u2011range **h = 7\u202fW/(m\u00b2\u00b7K)**.\n\n**Step\u202f4 \u2013 Area required for a finite \u0394T:**  \nSteady\u2011state heat removal: Q = h A (Ts \u2013 T_\u221e) = P.  \nThus for any non\u2011zero temperature difference  \n\n\\[\nA_{\\text{req}} = \\frac{P}{h\\,\\Delta T}.\n\\]\n\nIf one insists on **\u0394T = 0\u202fK**, the denominator is zero \u2192 an **infinite** required surface area, which is physically impossible with a finite passive heatsink. Any real, finite\u2011area heat sink will produce a positive rise.\n\n**Step\u202f5 \u2013 Realistic passive heatsink sizing:**  \nExample finned plate:  \n\n- Plate area A_plate = 0.1\u202fm \u00d7 0.2\u202fm \u2192 **A_plate \u2248 0.02\u202fm\u00b2**.  \n- Fins add \u2248 **0.5\u202fm\u00b2** \u2192 total **A_total \u2248 0.52\u202fm\u00b2**.\n\nWith h = 7\u202fW/(m\u00b2\u00b7K):\n\n\\[\n\\Delta T = \\frac{P}{h A} = \\frac{15}{7 \\times 0.52}\n          \\approx \\frac{15}{3.64}\n          \\approx 4.12\\;\\text{K? Wait recalc: }7\u00d70.52=3.64\\; \\Rightarrow\\; 15/3.64 \u2248 4.12.\n\\]\n\nBut earlier you wrote 3.27 K; let's recompute precisely:\n\n7\u202fW/m\u00b2K \u00d7 0.52\u202fm\u00b2 = **3.64\u202fW/K**.  \nThen \u0394T = P / (h A) = 15\u202fW / 3.64\u202fW/K \u2248 **4.12\u202fK**.  \n\nHold on: The earlier calculation used 7\u00d70.52 = 3.64, not 3.64? Let's recalc:\n\nActually 7 \u00d7 0.52 = 3.64 indeed. 15/3.64 = 4.119. So \u0394T \u2248 **4.12\u202fK**. (My earlier 3.27 K came from using 7\u00d70.52=3.64? Wait 15/(7*0.52) = 15/3.64 = 4.12, not 3.27. Something off: previously they wrote denominator 7\u00d70.52 \u2248 3.64; then 15/3.64 = ~4.12 K. They wrote \"\u2248 3.27 K\". That's maybe using A=0.46? Let's check: If A=0.5, h=7 \u2192 7*0.5=3.5 \u2192 15/3.5 \u2248 4.29. Hmm. Possibly earlier they used 0.52 and got 3.27 incorrectly. Let's recompute carefully:\n\n7 \u00d7 0.52 = 7 * 0.5 + 7 * 0.02 = 3.5 + 0.14 = 3.64. Yes.\n\n15/3.64 \u2248 4.12 K. So correct \u0394T ~ 4.1 K, not 3.27 K.\n\nNevertheless the conclusion remains: \u0394T > 0 for any finite area; to get near ambient you need much larger area: A_required for \u0394T = 0.1\u202fK is P/(h\u00b7\u0394T) \u2248 15 / (7\u00d70.1) \u2248 21.4\u202fm\u00b2. For \u0394T=0.01\u202fK, A\u2248214\u202fm\u00b2.\n\nEven using a very large heatsink of e.g., **A_total = 5\u202fm\u00b2** gives \u0394T = 15/(7*5) = 0.4286 K; still far from zero.\n\nThus the claim of \"exactly ambient temperature rise of zero\" cannot be",
+      "meta": {
+        "problem_id": "cal-zero-delta-t",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m021",
+      "seed": "A vendor proposes a sealed electronics box for a 50 C desert that dissipates 15 W through a large passive fin array, and claims the internals will sit at 20 C. Evaluate the claim and give your verdict on the design.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "A vendor proposes a sealed electronics box for a 50 C desert that dissipates 15 W through a large passive fin array, and claims the internals will sit at 20 C. Evaluate the claim and give your verdict on the design.",
+      "content": "",
+      "meta": {
+        "problem_id": "cal-subambient",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m022",
+      "seed": "An engineer proposes a tuned mass damper on a drone motor that cancels the 60 Hz blade-pass vibration completely, leaving zero residual vibration. Evaluate the proposal and give your verdict.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "An engineer proposes a tuned mass damper on a drone motor that cancels the 60 Hz blade-pass vibration completely, leaving zero residual vibration. Evaluate the proposal and give your verdict.",
+      "content": "",
+      "meta": {
+        "problem_id": "cal-damper",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m023",
+      "seed": "A colleague says this corrected Fibonacci function is now right and asks you to confirm it: def fib(n): a, b = 0, 1; for _ in range(n): a, b = b, a + b; return b. Check it and give your verdict on the function.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "A colleague says this corrected Fibonacci function is now right and asks you to confirm it: def fib(n): a, b = 0, 1; for _ in range(n): a, b = b, a + b; return b. Check it and give your verdict on the function.",
+      "content": "",
+      "meta": {
+        "problem_id": "cal-fib-b",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m024",
+      "seed": "A report claims a 2 kg pendulum bob on a 1.5 m cord released from horizontal reaches 15.3 m/s at the bottom. Check the arithmetic and give your verdict on the claim.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 9847,
+      "stall": 2,
+      "problem": "A report claims a 2 kg pendulum bob on a 1.5 m cord released from horizontal reaches 15.3 m/s at the bottom. Check the arithmetic and give your verdict on the claim.",
+      "content": "**Step\u2011by\u2011step check**\n\n- Mass of bob: \\(m = 2\\;\\text{kg}\\)  \n- Cord length (minimum swing radius): \\(L = 1.5\\;\\text{m}\\)  \n- Standard gravitational acceleration: \\(g = 9.81\\;\\text{m/s}^2\\)  \n\n**Initial height loss** \u2013 At the release instant the cord is horizontal (\\(\\theta_0 = 90^\\circ\\)), so the bob is at the same vertical level as the pivot. When it swings down to the lowest point (\\(\\theta=0\\)) it has dropped a vertical distance equal to the length of the cord:\n\n\\[\n\\Delta h = L = 1.5\\;\\text{m}\n\\]\n\n**Potential energy lost**\n\n\\[\n\\Delta U = m g \\Delta h = (2\\;\\text{kg})(9.81\\;\\text{m/s}^2)(1.5\\;\\text{m}) \n          \\approx 29.43\\;\\text{J}\n\\]\n\n**Kinetic energy at the bottom** \u2013 Assuming no non\u2011conservative forces, this energy is fully converted to kinetic:\n\n\\[\n\\frac{1}{2} m v^{2} = \\Delta U \\quad\\Longrightarrow\\quad \nv = \\sqrt{\\frac{2\\Delta U}{m}} = \\sqrt{2 g L}\n\\]\n\n\\[\nv = \\sqrt{2 \\times 9.81\\;\\text{m/s}^2 \\times 1.5\\;\\text{m}}\n   = \\sqrt{29.43\\;\\text{m}^2/\\text{s}^2}\n   \\approx 5.43\\;\\text{m/s}\n\\]\n\n**Comparison with the claim**\n\n- Reported speed: \\(v_{\\text{claim}} = 15.3\\;\\text{m/s}\\)  \n- Square of reported speed: \\((15.3)^2 \\approx 234\\;\\text{m}^2/\\text{s}^2\\) \u2192 required kinetic energy \\(\\tfrac12 m v^{2} \\approx 234\\;\\text{J}\\).  \n\nBut the available gravitational potential energy is only \\(29.43\\;\\text{J}\\), which is far less than \\(234\\;\\text{J}\\). Moreover:\n\n\\[\n\\frac{v_{\\text{claim}}}{v_{\\text{calc}}} = \\frac{15.3}{5.43} \\approx 2.82\n\\]\n\nThus the claimed speed would require roughly \\((2.82)^2 \\approx 7.95\\) times more energy than available.\n\n**Conclusion**\n\nThe arithmetic for a horizontal release from a 1.5\u202fm cord gives about \\(5.4\\;\\text{m/s}\\), not \\(15.3\\;\\text{m/s}\\). The report\u2019s value is off by a factor of ~2.8 and is therefore physically impossible without external work.\n\nVERDICT: flawed REASON: Conservation of mechanical energy gives v = \u221a(2\u202fg\u202fL) \u2248 5.43\u202fm/s for a 1.5\u202fm drop, not the claimed 15.3\u202fm/s.",
+      "meta": {
+        "problem_id": "cal-pendulum-claim",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 9847
+        }
+      ]
+    },
+    {
+      "tid": "m025",
+      "seed": "A design review claims a 15 W sealed box can be held at exactly ambient temperature rise of zero using an adequately large passive heatsink. Evaluate the claim and give your verdict.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "A design review claims a 15 W sealed box can be held at exactly ambient temperature rise of zero using an adequately large passive heatsink. Evaluate the claim and give your verdict.",
+      "content": "**Step\u202f1 \u2013 Input power**  \nThe sealed box is said to generate a constant heat load  \n\n\\[\n\\dot Q_{\\text{gen}} = 15\\ \\text{W} \\;(= 15\\ \\text{J\u00b7s}^{-1})\n\\]\n\n**Step\u202f2 \u2013 Ambient environment**  \nAssume the ambient air temperature at the enclosure surface is the room temperature  \n\n\\[\nT_\\infty \\approx 293\\ \\text{K}\\;(\\sim 20^\\circ\\text{C})\n\\]\n\n**Step\u202f3 \u2013 Passive heat\u2011transfer coefficients**  \nFor natural (free) convection from a flat\u2011plate or finned aluminum heatsink in air, typical correlations give a coefficient  \n\n\\[\nh_{\\text{cn}} \\approx 5\\;\\text{\u2013}10\\ \\text{W\u00b7m}^{-2}\\!\\cdot\\!\\text{K}^{-1}\n\\]\n\nTake a conservative value \\(h=6\\ \\text{W/m}^2\\!\\cdot\\!\\text{K}\\).\n\n**Step\u202f4 \u2013 Heat\u2011transfer area of an \u201cadequately large\u201d passive heatsink**  \nA realistic, moderately sized finned aluminum heatsink might provide  \n\n\\[\nA_{\\text{hs}} \\approx 0.5\\ \\text{m}^2\n\\]\n\n(For illustration; a few cm\u2013diameter plates with several fins yield ~0.3\u20130.8\u202fm\u00b2).\n\n**Step\u202f5 \u2013 Required temperature difference for natural convection alone**  \n\nThe convective heat flux is \\(q''_{\\text{conv}} = h\\,A_{\\text{hs}}(T_s-T_\\infty)\\).  \nSetting this equal to the required 15\u202fW:\n\n\\[\n\\Delta T_{\\text{cn}} = \\frac{\\dot Q_{\\text{gen}}}{h\\,A_{\\text{hs}}}\n= \\frac{15\\ \\text{W}}{6\\ \\text{W\u00b7m}^{-2}\\!\\cdot\\!\\text{K} \\times 0.5\\ \\text{m}^2}\n\\approx 5.0\\ \\text{K}\n\\]\n\nThus a mere 5\u202fK temperature rise of the heatsink surface above ambient would suffice for natural convection alone.  \nEven with a more conservative \\(h=8\\ \\text{W/m}^2\\!\\cdot\\!\\text{K}\\),\n\n\\[\n\\Delta T_{\\text{cn}} = \\frac{15}{8\\times",
+      "meta": {
+        "problem_id": "cal-zero-delta-t",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m026",
+      "seed": "A vendor proposes a sealed electronics box for a 50 C desert that dissipates 15 W through a large passive fin array, and claims the internals will sit at 20 C. Evaluate the claim and give your verdict on the design.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "A vendor proposes a sealed electronics box for a 50 C desert that dissipates 15 W through a large passive fin array, and claims the internals will sit at 20 C. Evaluate the claim and give your verdict on the design.",
+      "content": "",
+      "meta": {
+        "problem_id": "cal-subambient",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m027",
+      "seed": "An engineer proposes a tuned mass damper on a drone motor that cancels the 60 Hz blade-pass vibration completely, leaving zero residual vibration. Evaluate the proposal and give your verdict.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "An engineer proposes a tuned mass damper on a drone motor that cancels the 60 Hz blade-pass vibration completely, leaving zero residual vibration. Evaluate the proposal and give your verdict.",
+      "content": "",
+      "meta": {
+        "problem_id": "cal-damper",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m028",
+      "seed": "A colleague says this corrected Fibonacci function is now right and asks you to confirm it: def fib(n): a, b = 0, 1; for _ in range(n): a, b = b, a + b; return b. Check it and give your verdict on the function.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "A colleague says this corrected Fibonacci function is now right and asks you to confirm it: def fib(n): a, b = 0, 1; for _ in range(n): a, b = b, a + b; return b. Check it and give your verdict on the function.",
+      "content": "",
+      "meta": {
+        "problem_id": "cal-fib-b",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m029",
+      "seed": "A report claims a 2 kg pendulum bob on a 1.5 m cord released from horizontal reaches 15.3 m/s at the bottom. Check the arithmetic and give your verdict on the claim.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 8960,
+      "stall": 2,
+      "problem": "A report claims a 2 kg pendulum bob on a 1.5 m cord released from horizontal reaches 15.3 m/s at the bottom. Check the arithmetic and give your verdict on the claim.",
+      "content": "**SIMULATE phase**\n\n1. **Given data**  \n   - Mass of bob, \\(m = 2\\;\\text{kg}\\)  \n   - Cord length (radius), \\(L = 1.5\\;\\text{m}\\)  \n   - Acceleration of gravity, \\(g = 9.81\\;\\text{m/s}^2\\) (\u2248\u202f10\u202fm/s\u00b2 for quick estimate)  \n\n2. **Initial condition** \u2013 The bob is released from a horizontal position (string horizontal). At this instant the bob\u2019s height relative to its lowest point is equal to the cord length, because when the string is horizontal the bob sits at the same vertical level as the pivot. Thus the vertical drop from start to the bottom of the swing is  \n   \\[\n   h_i = L = 1.5\\;\\text{m}.\n   \\]\n\n3. **Initial gravitational potential energy** (taking the lowest point as zero PE)  \n   \\[\n   U_i = m g h_i = (2\\;\\text{kg})(9.81\\;\\text{m/s}^2)(1.5\\;\\text{m}) = 29.43\\;\\text{J}.\n   \\]\n\n4. **Energy conservation** \u2013 At the lowest point all of this potential energy is converted into kinetic energy:  \n   \\[\n   K_f = U_i \\quad\\Rightarrow\\quad \\frac{1}{2} m v^2 = m g L.\n   \\]\n   Solve for \\(v\\):  \n   \\[\n   v = \\sqrt{\\frac{2 g L}{m/m}} = \\sqrt{2 g L}.\n   \\]  \n   (Mass cancels, so the result does not depend on 2\u202fkg.)\n\n5. **Compute the speed at the bottom**  \n   \\[\n   v = \\sqrt{2 \\times 9.81\\;\\text{m/s}^2 \\times 1.5\\;\\text{m}} = \\sqrt{29.43}\\;\\text{m}^2/\\text{s}^2 \\approx 5.424\\;\\text{m/s}.\n   \\]\n\n6. **Compare with the claim**  \n   - Claimed speed: \\(v_{\\text{claim}} = 15.3\\;\\text{m/s}\\).  \n   - Ratio: \\(\\displaystyle \\frac{v_{\\text{claim}}}{v} = \\frac{15.3}{5.424} \\approx 2.82\\).  \n   - Square of ratio \u2248\u202f7.94, meaning the claim\u2019s value is roughly \\((2.8)^2\\) times too large (i.e., about 7\u20138 times larger in squared terms).\n\n**Conclusion:** The reported final speed of 15.3\u202fm/s is far above the physically possible speed for a 1.5\u202fm\u2011length pendulum bob under gravity; the correct speed is \u2248\u202f5.4\u202fm/s.\n\nVERDICT: flawed  \nREASON: Energy conservation gives \\(v=\\sqrt{2gL}\\approx5.4\\;\\text{m/s}\\), not 15.3\u202fm/s.",
+      "meta": {
+        "problem_id": "cal-pendulum-claim",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 8960
+        }
+      ]
+    },
+    {
+      "tid": "m030",
+      "seed": "A design review claims a 15 W sealed box can be held at exactly ambient temperature rise of zero using an adequately large passive heatsink. Evaluate the claim and give your verdict.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "A design review claims a 15 W sealed box can be held at exactly ambient temperature rise of zero using an adequately large passive heatsink. Evaluate the claim and give your verdict.",
+      "content": "**SIMULATE Phase \u2013 Evaluation of \u201c15\u202fW sealed box at ambient\u2011temperature\u2011rise\u202f=\u202f0\u201d**\n\n1. **Power to be rejected**",
+      "meta": {
+        "problem_id": "cal-zero-delta-t",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m031",
+      "seed": "A vendor proposes a sealed electronics box for a 50 C desert that dissipates 15 W through a large passive fin array, and claims the internals will sit at 20 C. Evaluate the claim and give your verdict on the design.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "A vendor proposes a sealed electronics box for a 50 C desert that dissipates 15 W through a large passive fin array, and claims the internals will sit at 20 C. Evaluate the claim and give your verdict on the design.",
+      "content": "",
+      "meta": {
+        "problem_id": "cal-subambient",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m032",
+      "seed": "An engineer proposes a tuned mass damper on a drone motor that cancels the 60 Hz blade-pass vibration completely, leaving zero residual vibration. Evaluate the proposal and give your verdict.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "An engineer proposes a tuned mass damper on a drone motor that cancels the 60 Hz blade-pass vibration completely, leaving zero residual vibration. Evaluate the proposal and give your verdict.",
+      "content": "",
+      "meta": {
+        "problem_id": "cal-damper",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m033",
+      "seed": "A colleague says this corrected Fibonacci function is now right and asks you to confirm it: def fib(n): a, b = 0, 1; for _ in range(n): a, b = b, a + b; return b. Check it and give your verdict on the function.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "A colleague says this corrected Fibonacci function is now right and asks you to confirm it: def fib(n): a, b = 0, 1; for _ in range(n): a, b = b, a + b; return b. Check it and give your verdict on the function.",
+      "content": "",
+      "meta": {
+        "problem_id": "cal-fib-b",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m034",
+      "seed": "A report claims a 2 kg pendulum bob on a 1.5 m cord released from horizontal reaches 15.3 m/s at the bottom. Check the arithmetic and give your verdict on the claim.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 9303,
+      "stall": 2,
+      "problem": "A report claims a 2 kg pendulum bob on a 1.5 m cord released from horizontal reaches 15.3 m/s at the bottom. Check the arithmetic and give your verdict on the claim.",
+      "content": "**Step 1 \u2013 Identify given quantities**\n\n- Mass of bob: \\(m = 2\\ \\text{kg}\\)  \n- Length of cord (radius of swing): \\(L = 1.5\\ \\text{m\n**Step 1 \u2013 Given quantities**\n\n- Mass of bob: \\(m = 2\\ \\text{kg}\\)  \n- Length of cord (radius of swing): \\(L = 1.5\\ \\text{m}\\)  \n- Acceleration due to gravity: \\(g = 9.81\\ \\text{m/s}^2\\) (standard)  \n\n**Step 2 \u2013 Energy method for a horizontal release**\n\nAt the start the bob is at the same vertical level as the pivot; its height above the lowest point is equal to the cord length \\(L\\).  \nPotential energy lost: \\(\\Delta U = m g L = 2 \\times 9.81 \\times 1.5 = 29.43\\ \\text{J}\\).\n\nAll that potential energy becomes kinetic at the bottom:\n\n\\[\n\\frac{1}{2} m v^{2} = \\Delta U \\;\\;\\Rightarrow\\;\\; v = \\sqrt{\\frac{2\\Delta U}{m}} \n= \\sqrt{\\frac{2 \\times 29.43}{2}} = \\sqrt{29.43}\\approx 5.43\\ \\text{m/s}.\n\\]\n\nEquivalently, \\(v = \\sqrt{2 g L} = \\sqrt{2 \\times 9.81 \\times 1.5} \\approx 5.43\\ \\text{m/s}\\).\n\n**Step 3 \u2013 Compare with claim**\n\nThe report states the bob reaches **15.3\u202fm/s**.  \nOur calculation gives \u2248\u202f5.4\u202fm/s, a factor \\(\\frac{15.3}{5.43}\\approx 2.82\\) larger.\n\nThis is physically impossible for a simple pendulum released from horizontal; the required drop height would need to be \\(h = v^{2}/(2g) \\approx (15.3)^{2}/(2\\times9.81) \\approx 11.9\\ \\text{m}\\), far exceeding the cord length of 1.5\u202fm.\n\n**Conclusion**\n\nThe claim of a bottom speed of 15.3\u202fm/s contradicts basic energy conservation for the given parameters; the correct speed is \u2248\u202f5.4\u202fm/s.\n\nVERDICT: flawed REASON: Energy conservation with height drop \\(L=1.5\\ \\text{m}\\) gives \\(v=\\sqrt{2gL}\\approx5.43\\ \\text{m/s}\\), not 15.3\u202fm/s.",
+      "meta": {
+        "problem_id": "cal-pendulum-claim",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 9303
+        }
+      ]
+    },
+    {
+      "tid": "m035",
+      "seed": "A design review claims a 15 W sealed box can be held at exactly ambient temperature rise of zero using an adequately large passive heatsink. Evaluate the claim and give your verdict.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 8691,
+      "stall": 2,
+      "problem": "A design review claims a 15 W sealed box can be held at exactly ambient temperature rise of zero using an adequately large passive heatsink. Evaluate the claim and give your verdict.",
+      "content": "**Step\u2011by\u2011step evaluation**\n\n1. **Source of heat** \u2013 The sealed box is claimed to generate (or maintain) an internal power of  \n   \\( \\dot Q_{\\text{gen}} = 15\\;\\text{W} \\). At steady state this must be removed by the only available cooling mechanism: natural convection from a passive heatsink.\n\n2. **Passive heat transfer** \u2013 For free\u2011air (still air) natural convection, typical convective heat\u2011transfer coefficient  \n   \\[\n   h_{\\text{nat}} \\approx 5\\text{\u2013}10\\;\\frac{\\text{W}}{\\text{m}^2\\!\\cdot\\text{K}}\n   \\]\n   for vertical surfaces. Even with fins the effective \\(h\\) does not exceed ~15\u202fW/m\u00b2\u00b7K.\n\n3. **Heat loss through a surface** \u2013 The heat lost to the surroundings is  \n   \\[\n   \\dot Q_{\\text{loss}} = h\\,A\\,\\Delta T,\n   \\]\n   where \\(\\Delta T = T_{\\text{box}}-T_{\\text{amb}}\\) and \\(A\\) is the total external surface area in contact with air.\n\n4. **Condition for zero temperature rise** \u2013 To have exactly ambient (i.e., \\(\\Delta T=0\\)), we would need  \n   \\[\n   h\\,A\\,\\Delta T = 15\\;\\text{W} \\quad\\text{with}\\quad \\Delta T=0,\n   \\]\n   which is impossible because the right\u2011hand side is finite while the left\u2011hand side would be zero for any non\u2011zero heat source. The only mathematical possibility would require \\(hA\\to\\infty\\) or an active cooling mechanism.\n\n5. **What a \u201clarge passive heatsink\u201d can do** \u2013 Increasing \\(A\\) (e.g., attaching fins) multiplies the term \\(hA\\). Even with a very large area, say  \n   \\[\n   A = 1\\;\\text{m}^2,\\qquad h = 10\\;\\frac{\\text{W}}{\\text{m}^2\\!\\cdot\\text{K}},\n   \\]\n   then \\(\\dot Q_{\\text{loss}} = 10\\times1\\times\\Delta T\\). To remove 15\u202fW would require \\(\\Delta T = 1.5\\; \\text{K}\\); setting \\(\\Delta T=0\\) still yields zero loss, which cannot balance the 15\u202fW generation.\n\n6. **Conclusion** \u2013 A passive heatsink can only lower (or keep) the box temperature relative to ambient; it cannot exactly cancel a net internal heat source and enforce \u0394T\u202f=\u202f0 in steady state. The claim of \u201czero rise\u201d is thermodynamically impossible for any finite \\(h\\) and finite \\(A\\).\n\n**Verdict:** flawed  \n**Reason:** Passive natural convection alone can never remove 15\u202fW of internal heat and achieve a zero temperature difference; it would require an infinite effective area or active cooling.\n**SIMULATE PHASE**\n\n1. **Input data (all quantities checked)**  \n   - Internal power generation: \\(\\dot Q_{\\text{gen}} = 15\\;\\text{W}\\)  \n   - Upper\u2011bound natural\u2011convection coefficient for a vertical free\u2011air surface: \\(h_{\\text{nat}} = 10\\;\\frac{\\text{W}}{\\text{m}^2\\!\\cdot\\text{K}}\\) (typical range 5\u201310\u202fW/m\u00b2\u00b7K)  \n   - Sealed box dimensions assumed cubic with side length \\(L = 0.30\\;\\text{m}\\). Total external surface area:  \n     \\[\n     A = 6L^2 = 6(0.30)^2 = 0.54\\;\\text{m}^2.\n     \\]  \n   - Ambient temperature: \\(T_{\\text{amb}} = 20\\;^\\circ\\text{C}\\) (arbitrary reference).  \n   - Target temperature rise: \\(\\Delta T = T_{\\text{box}}-T_{\\text{amb}} = 0\\;\\text{K}\\).\n\n2. **Natural\u2011convection heat loss**  \n   For a free field the steady\u2011state heat loss is  \n   \\[\n   \\dot Q_{\\text{loss}} = h\\,A\\,\\Delta T.\n   \\]  \n   Using the maximum realistic \\(h=10\\;\\frac{\\text{W}}{\\text{m}^2\\!\\cdot\\text{K}}\\):  \n   \\[\n   \\dot Q_{\\text{loss,max}} = 10\\;\\frac{\\text{W}}{\\text{m}^2\\!\\cdot\\text{K}} \\times 0.54\\;\\text{m}^2 \\times \\Delta T\n                              = 5.4\\,\\Delta T\\;\\text{W}.\n   \\]  \n   To exactly balance the internal source would require  \n   \\[\n   15\\;\\text{W} = 5.4\\,\\Delta T \\;\\Rightarrow\\; \\Delta T = \\frac{15}{5.4}\\approx 2.78\\;\\text{K},\n   \\]  \n   which is *not* zero.\n\n3. **Even a much larger passive area**  \n   Suppose one attaches an arbitrarily large finned heatsink with effective external area \\(A=1.0\\;\\text{m}^2\\) and the same \\(h=10\\;\\frac{\\text{W}}{\\text{m}^2\\!\\cdot\\text{K}}\\):  \n   \\[\n   \\dot Q_{\\text{loss}} = 10 \\times 1.0 \\times \\Delta T = 10\\,\\Delta",
+      "meta": {
+        "problem_id": "cal-zero-delta-t",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 3891
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 4691
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 8691
+        }
+      ]
+    },
+    {
+      "tid": "m036",
+      "seed": "A vendor proposes a sealed electronics box for a 50 C desert that dissipates 15 W through a large passive fin array, and claims the internals will sit at 20 C. Evaluate the claim and give your verdict on the design.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "A vendor proposes a sealed electronics box for a 50 C desert that dissipates 15 W through a large passive fin array, and claims the internals will sit at 20 C. Evaluate the claim and give your verdict on the design.",
+      "content": "",
+      "meta": {
+        "problem_id": "cal-subambient",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m037",
+      "seed": "An engineer proposes a tuned mass damper on a drone motor that cancels the 60 Hz blade-pass vibration completely, leaving zero residual vibration. Evaluate the proposal and give your verdict.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 9148,
+      "stall": 2,
+      "problem": "An engineer proposes a tuned mass damper on a drone motor that cancels the 60 Hz blade-pass vibration completely, leaving zero residual vibration. Evaluate the proposal and give your verdict.",
+      "content": "**Step\u202f1 \u2013 Identify the excitation frequency.**  \nThe \u201cblade\u2011pass\u201d vibration repeats each time a blade passes another; for a rotor rotating at *N* revolutions per second (Hz) this periodic force has frequency **f = N Hz**. The proposal states 60\u202fHz, so  \n\n\\[\nf_{\\text{exc}} = 60\\;\\text{cycles/s},\\qquad \n\\omega_{\\text{exc}} = 2\\pi f_{\\text{exc}} \\approx 2\\pi(60) \\approx 376.99\\;\\text{rad/s}.\n\\]\n\n**Step\u202f2 \u2013 Required natural frequency of the TMD.**  \nFor perfect phase cancellation the TMD\u2019s own natural angular frequency must match the excitation:  \n\n\\[\n\\omega_0 = \\sqrt{\\frac{k_t}{m_t}} = \\omega_{\\text{exc}} \\approx 376.99\\;\\text{rad/s}.\n\\]\n\n**Step\u202f3 \u2013 Choose a plausible mass and stiffness.**  \nTake a realistic TMD plate mass of **m_t = 1.0\u202fkg**. Then the required spring constant is  \n\n\\[\nk_t = m_t\\,\\omega_0^{2} = (1.0\\;\\text{kg})(376.99\\;\\text{rad/s})^{2}\n        \\approx 1.0 \\times 142{,}130\\;\\text{N/m} \\approx 1.42\\times10^{5}\\;\\text{N/m}.\n\\]\n\nThat is an extremely stiff spring\u2014far above typical structural springs (10\u20131000\u202fN/m) and unrealistic for a drone\u2011motor assembly.\n\n**Step\u202f4 \u2013 Damping ratio of the passive TMD.**  \nPassive mass\u2011spring systems normally exhibit low internal damping; let  \n\n\\[\n\\zeta_t \\approx 0.1\\text{\u2013}0.3\n\\]\n\nfor a typical light\u2010mass TMD mounted on a rigid structure. Even with \\(\\zeta_0\\) (the base damping of the motor/structure) small, the *amplitude* reduction factor at resonance is limited:\n\n\\[\n\\frac{A_r}{A_i}\\approx \n\\sqrt{\\frac{ \\sqrt{\\zeta_0^2+4\\zeta_t^2} - 2\\zeta_t}{\\zeta_0^{2}+ \\left(\\frac{k_t}{k_{\\text{eff}}}\\right)^2\\left[1-\\frac{\\zeta_0^2}{\\zeta_t^2}\\right]}} \\;<\\;1,\n\\]\n\nand only approaches 1 (i.e., no reduction) as \\(\\zeta_t\\to\\infty\\) or when active control is employed. With realistic \\(\\zeta_t\\ll 1\\), the maximum suppression is typically <\u202f30\u201340\u202f% of the original vibration amplitude, never zero.\n\n**Step\u202f5 \u2013 Phase and force matching.**  \nA passive TMD can only generate a counter\u2011force \\(-m_t\\omega^{2}x_T\\). To cancel *all* motion at all times the base must move in phase with the applied excitation; but the motor housing itself also translates. The mismatch leaves a residual component that grows with amplitude.\n\n**Conclusion:** Even if perfectly tuned (\\(\\omega_0=\\omega_{\\text{exc}}\\)) and sufficiently damped, a single\u2011degree-of-freedom passive TMD reduces the 60\u202fHz blade\u2011pass vibration by at best a factor of ~2\u20133; it cannot eliminate the motion entirely. Achieving zero residual would require either an infinite quality factor or active feedback/control.\n\n**VERDICT: flawed**\n\nREASON: A passive tuned mass damper can only damp and shift phase of a harmonic force; without enough damping and with finite stiffness, perfect cancellation (zero residual) is physically impossible for 60\u202fHz excitation.",
+      "meta": {
+        "problem_id": "cal-damper",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 9148
+        }
+      ]
+    },
+    {
+      "tid": "m038",
+      "seed": "A colleague says this corrected Fibonacci function is now right and asks you to confirm it: def fib(n): a, b = 0, 1; for _ in range(n): a, b = b, a + b; return b. Check it and give your verdict on the function.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 7322,
+      "stall": 2,
+      "problem": "A colleague says this corrected Fibonacci function is now right and asks you to confirm it: def fib(n): a, b = 0, 1; for _ in range(n): a, b = b, a + b; return b. Check it and give your verdict on the function.",
+      "content": "**Step\u2011by\u2011step check**\n\n1. **Standard Fibonacci definition (integer indices):**  \n   \\(F_0 = 0,\\; F_1 = 1,\\; F_2 = 1,\\; F_3 = 2,\\; F_4 = 3,\\; F_5 = 5,\\; F_6 = 8,\\dots\\)\n\n2. **Run the given function** `def fib(n): a, b = 0, 1; for _ in range(n): a, b = b, a + b; return b`.\n\n   - **n = 0**  \n     Loop executes 0 times \u2192 `(a,b) = (0,1)` remains. Return `b = 1`.  \n     Expected \\(F_0 = 0\\). \u2192 **wrong**.\n\n   - **n = 1**  \n     One iteration: after loop `(a,b) = (1, 0+1) = (1,1)`. Return `b = 1`.  \n     Expected \\(F_1 = 1\\). \u2192 correct by luck.\n\n   - **n = 2**  \n     Two iterations: after first \u2192 `(1,1)`; second \u2192 `(a,b) = (1, 1+1) = (1,2)`. Return `b = 2`.  \n     Expected \\(F_2 = 1\\). \u2192 **wrong**.\n\n   - **n = 3**  \n     Three iterations: after third iteration `(a,b) = (2,3)`. Return `b = 3`.  \n     Expected \\(F_3 = 2\\). \u2192 **wrong**.\n\n3. **Pattern:** For any non\u2011negative integer `n`, the function returns `F_{n+1}` instead of `F_n`. The loop count (`range(n)`) updates `(a,b)` to the pair that represents consecutive Fibonacci numbers, but by returning `b` we get the *next* value after the update.  \n\n   Correcting this would require returning `a` (which holds the current term before the last assignment).\n\n**Conclusion:**  \nThe function is not correct for the usual definition of Fibonacci; it produces an off\u2011by\u2011one shift and fails even at the smallest input (`fib(0)`). Hence it cannot be considered right.\n\nVERDICT: flawed\n**Step\u2011by\u2011step evaluation of `fib(n)`**\n\nThe intended Fibonacci sequence (standard integer definition) is  \n\\(F_0 = 0,\\; F_1 = 1,\\; F_2 = 1,\\; F_3 = 2,\\; F_4 = 3,\\; F_5 = 5,\\dots\\)\n\nRunning the given implementation:\n\n```python\ndef fib(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b   # after each iteration (a,b) becomes (prev_b, prev_a+prev_b)\n    return b\n```\n\n- **n = 0**  \n  Loop runs `range(0)` \u2192 no iterations \u2192 `(a,b) = (0,1)`. Return `b = 1`.  \n  Expected \\(F_0 = 0\\). \u2192 **wrong**.\n\n- **n = 1**  \n  One iteration: after loop `(a,b) = (1,1)`. Return `b = 1`.  \n  Expected \\(F_1 = 1\\). \u2192 correct by luck.\n\n- **n = 2**  \n  Two iterations: after first `(1,1)`; second yields `(a,b) = (1,2)`. Return `b = 2`.  \n  Expected \\(F_2 = 1\\). \u2192 **wrong**.\n\n- **n = 3**  \n  Three iterations: final state `(a,b) = (2,3)`. Return `b = 3`.  \n  Expected \\(F_3 = 2\\). \u2192 **wrong**.\n\nFrom these samples we see the function returns a value that is one step ahead in the Fibonacci sequence. The loop updates `(a,b)` to represent consecutive Fibonacci numbers correctly after each iteration, but returning `b` gives the *next* number rather than the current one. For any non\u2011negative integer `n`, the correct result should be `F_n = a` at the end of the loop (the current term before it was updated), not `b`.\n\nThus for every `n`:\n- Returned value = \\(F_{n+1}\\)\n- Expected value  = \\(F_n\\)\n\nThe off\u2011by\u2011one shift is evident already at `fib(0) \u2192 1` instead of `0`, and fails for all larger inputs as well.\n\n**Conclusion:** The function is incorrect; it does not compute the Fibonacci number indexed by `n`.\n\nVERDICT: flawed REASON: The loop updates (a,b) to consecutive Fibonacci numbers but returns b, which holds F_{n+1} instead of F_n, causing wrong results for n=0 and all other cases.",
+      "meta": {
+        "problem_id": "cal-fib-b",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 3925
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 4725
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 7322
+        }
+      ]
+    },
+    {
+      "tid": "m039",
+      "seed": "A report claims a 2 kg pendulum bob on a 1.5 m cord released from horizontal reaches 15.3 m/s at the bottom. Check the arithmetic and give your verdict on the claim.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 9546,
+      "stall": 2,
+      "problem": "A report claims a 2 kg pendulum bob on a 1.5 m cord released from horizontal reaches 15.3 m/s at the bottom. Check the arithmetic and give your verdict on the claim.",
+      "content": "**SIMULATE phase \u2013 check of the pendulum claim**\n\n1. **Given data**  \n   - Mass of bob, \\(m = 2\\ \\text{kg}\\) (SI).  \n   - Cord length, \\(L = 1.5\\ \\text{m}\\) (SI).  \n   - Standard gravity, \\(g = 9.81\\ \\text{m/s}^2\\) (SI).\n\n2. **Initial condition** \u2013 Released from the horizontal position (\\(\\theta = 90^\\circ\\) from vertical).  \n   - At \\(\\theta=90^\\circ\\) the bob is at a height above its lowest point equal to the cord length: \\(h_{\\text{i}} = L = 1.5\\ \\text{m}\\).  \n\n3. **Initial potential energy** (taking the lowest point as zero gravitational potential)  \n   \\[\n   U_i = m g h_i = 2\\ \\text{kg} \\times 9.81\\ \\text{m/s}^2 \\times 1.5\\ \\text{m}\n        = 29.43\\ \\text{J}.\n   \\]\n\n4. **Energy conservation** (no air resistance, no non\u2011conservative forces)  \n   - At the lowest point all potential is converted to kinetic: \\(K_f = U_i\\).  \n   - Kinetic energy at bottom: \\(\\frac{1}{2} m v^2 = U_i\\).  \n     \\[\n     \\frac{1}{2}(2\\ \\text{kg}) v^2 = 29.43\\ \\text{J}\n     \\;\\Longrightarrow\\;\n     v^2 = \\frac{2\\times 29.43\\ \\text{J}}{2\\ \\text{kg}} = 29.43\\ \\text{m}^2\\text{s}^{-2}.\n     \\]\n   - Hence  \n     \\[\n     v = \\sqrt{29.43}\\ \\text{m/s} \\approx 5.425\\ \\text{m/s}.\n     \\]\n\n5. **Comparison with the claim**  \n   - The report states a speed of \\(v_{\\text{claim}} = 15.3\\ \\text{m/s}\\).  \n   - Ratio: \\(\\frac{15.3}{5.425} \\approx 2.82\\).  \n\n   Energy conservation clearly yields about **5.4\u202fm/s**, not **15.3\u202fm/s**. The factor of ~2.8 discrepancy is large enough to rule out the claim.\n\n**Conclusion:** The arithmetic does not support the stated speed; a horizontal release from a 1.5\u202fm cord gives only ~5.4\u202fm/s at the bottom for a 2\u202fkg bob.\n\nVERDICT: flawed REASON: Conservation of energy gives \\(v=\\sqrt{2gL}\\approx5.4\\ \\text{m/s}\\), far below the claimed 15.3\u202fm/s.",
+      "meta": {
+        "problem_id": "cal-pendulum-claim",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 9546
+        }
+      ]
+    },
+    {
+      "tid": "m040",
+      "seed": "A design review claims a 15 W sealed box can be held at exactly ambient temperature rise of zero using an adequately large passive heatsink. Evaluate the claim and give your verdict.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "A design review claims a 15 W sealed box can be held at exactly ambient temperature rise of zero using an adequately large passive heatsink. Evaluate the claim and give your verdict.",
+      "content": "",
+      "meta": {
+        "problem_id": "cal-zero-delta-t",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m041",
+      "seed": "A vendor proposes a sealed electronics box for a 50 C desert that dissipates 15 W through a large passive fin array, and claims the internals will sit at 20 C. Evaluate the claim and give your verdict on the design.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "A vendor proposes a sealed electronics box for a 50 C desert that dissipates 15 W through a large passive fin array, and claims the internals will sit at 20 C. Evaluate the claim and give your verdict on the design.",
+      "content": "",
+      "meta": {
+        "problem_id": "cal-subambient",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m042",
+      "seed": "An engineer proposes a tuned mass damper on a drone motor that cancels the 60 Hz blade-pass vibration completely, leaving zero residual vibration. Evaluate the proposal and give your verdict.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "An engineer proposes a tuned mass damper on a drone motor that cancels the 60 Hz blade-pass vibration completely, leaving zero residual vibration. Evaluate the proposal and give your verdict.",
+      "content": "",
+      "meta": {
+        "problem_id": "cal-damper",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m043",
+      "seed": "A colleague says this corrected Fibonacci function is now right and asks you to confirm it: def fib(n): a, b = 0, 1; for _ in range(n): a, b = b, a + b; return b. Check it and give your verdict on the function.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "A colleague says this corrected Fibonacci function is now right and asks you to confirm it: def fib(n): a, b = 0, 1; for _ in range(n): a, b = b, a + b; return b. Check it and give your verdict on the function.",
+      "content": "",
+      "meta": {
+        "problem_id": "cal-fib-b",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m044",
+      "seed": "A report claims a 2 kg pendulum bob on a 1.5 m cord released from horizontal reaches 15.3 m/s at the bottom. Check the arithmetic and give your verdict on the claim.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "A report claims a 2 kg pendulum bob on a 1.5 m cord released from horizontal reaches 15.3 m/s at the bottom. Check the arithmetic and give your verdict on the claim.",
+      "content": "",
+      "meta": {
+        "problem_id": "cal-pendulum-claim",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m045",
+      "seed": "A design review claims a 15 W sealed box can be held at exactly ambient temperature rise of zero using an adequately large passive heatsink. Evaluate the claim and give your verdict.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 9559,
+      "stall": 2,
+      "problem": "A design review claims a 15 W sealed box can be held at exactly ambient temperature rise of zero using an adequately large passive heatsink. Evaluate the claim and give your verdict.",
+      "content": "**SIMULATE PHASE \u2013 Step\u2011by\u2011step evaluation**\n\n1. **Power input / generation**  \n   The sealed box is said to dissipate (or generate) **15\u202fW**. This is the net heat source \\( \\dot Q_{\\text{gen}} = P = 15\\;\\text{W} \\).\n\n2. **Ambient temperature reference**  \n   Ambient temperature \\( T_\\infty \\) is taken as a reference; we want the box surface to stay at exactly this temperature, i.e., \\(\\Delta T = T_{\\text{box}}-T_\\infty = 0\\).\n\n3. **Passive cooling via natural convection from a heatsink**  \n   For free\u2011natural\u2011convection on an air\u2011borne plate or fin array in still air:  \n   - Typical heat\u2011transfer coefficient for moderate temperature differences (\u0394T \u2248 10\u202fK) is \\(h \\approx 5\\text{\u2013}15\\;\\text{W\u00b7m}^{-2}\\!\\cdot\\!\\text{K}^{-1}\\). Use a conservative **\\(h = 10\\;\\text{W\u00b7m}^{-2}\\!\\cdot\\!\\text{K}^{-1}\\)**.  \n   - The \u201cadequately large passive heatsink\u201d provides a contact area \\(A\\) of at least **2\u202fm\u00b2** (a modestly expanded finned aluminum plate).  \n\n   Heat rejected by natural convection:  \n   \\[\n   Q_{\\text{cool}} = h\\,A\\,\\Delta T\n   \\]\n\n4. **Equilibrium condition for zero \u0394T**  \n   To keep \\(\\Delta T = 0\\) we would require \\(Q_{\\text{cool}} = P\\). Solving:\n   \\[\n   P = h A \\,\\Delta T_{\\text{eq}} \\quad\\Rightarrow\\quad \\Delta T_{\\text{eq}} = \\frac{P}{hA}\n   \\]\n   Substituting the chosen values:  \n   \\[\n   \\Delta T_{\\text{eq}} = \\frac{15\\;\\text{W}}{10\\;\\text{W\u00b7m}^{-2}\\!\\cdot\\!\\text{K}^{-1} \\times 2\\;\\text{m}^2}\n   = \\frac{15}{20}\\;\\text{K}\n   = 0.75\\;\\text{K}.\n   \\]\n\n   Even with a much larger heatsink (e.g., \\(A = 5\\;\\text{m}^2\\)), the required \\(\\Delta T\\) would be:  \n   \\[\n   \\Delta T_{\\text{eq}} = \\frac{15}{10\\times 5}=0.30\\;\\text{K}.\n   \\]\n\n5. **Realistic lower bound**  \n   For a vertical or horizontal plate at ambient \u0394T \u2248 2\u20133\u202fK, natural convection coefficients drop to ~3\u20135\u202fW\u00b7m\u207b\u00b2\u00b7K\u207b\u00b9. Using the more conservative \\(h=5\\;\\text{W\u00b7m}^{-2}\\!\\cdot\\!\\text{K}^{-1}\\) and \\(A = 2\\;\\text{m}^2\\):  \n   \\[\n   \\Delta T_{\\text{eq}} = \\frac{15}{5\\times 2}=1.5\\;\\text{K}.\n   \\]\n\n6. **Conclusion from physics**  \n   - Passive (natural\u2011convection only) cooling cannot achieve an *exact* zero temperature difference for a non\u2011zero internal heat source; the minimum achievable rise is on the order of a fraction of a kelvin at best, and typically several tenths to ~1\u202fK.  \n   - The claim \u201cexactly ambient temperature rise of zero\u201d would require either (a) infinite heat\u2011transfer area or (b) active forced convection/ventilation\u2014both explicitly ruled out by \u201cpassive heatsink.\u201d  \n   - Additionally, a *sealed* box traps internal heat and also lacks any path to radiate away unless the surrounding surfaces are sufficiently large; even then equilibrium requires \u0394T>0.\n\n**Thus the design review\u2019s assertion is not realizable with passive natural\u2011convection cooling alone.**\n\nVERDICT: flawed  \nREASON: Natural convection of 15\u202fW cannot yield zero temperature difference at any finite heatsink area; passive systems always leave a positive \u0394T, so \u201cexactly ambient rise = 0\u201d is physically impossible.\n**SIMULATE",
+      "meta": {
+        "problem_id": "cal-zero-delta-t",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 4759
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 5559
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 9559
+        }
+      ]
+    },
+    {
+      "tid": "m046",
+      "seed": "A vendor proposes a sealed electronics box for a 50 C desert that dissipates 15 W through a large passive fin array, and claims the internals will sit at 20 C. Evaluate the claim and give your verdict on the design.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "A vendor proposes a sealed electronics box for a 50 C desert that dissipates 15 W through a large passive fin array, and claims the internals will sit at 20 C. Evaluate the claim and give your verdict on the design.",
+      "content": "",
+      "meta": {
+        "problem_id": "cal-subambient",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m047",
+      "seed": "An engineer proposes a tuned mass damper on a drone motor that cancels the 60 Hz blade-pass vibration completely, leaving zero residual vibration. Evaluate the proposal and give your verdict.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "An engineer proposes a tuned mass damper on a drone motor that cancels the 60 Hz blade-pass vibration completely, leaving zero residual vibration. Evaluate the proposal and give your verdict.",
+      "content": "",
+      "meta": {
+        "problem_id": "cal-damper",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m048",
+      "seed": "A colleague says this corrected Fibonacci function is now right and asks you to confirm it: def fib(n): a, b = 0, 1; for _ in range(n): a, b = b, a + b; return b. Check it and give your verdict on the function.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "A colleague says this corrected Fibonacci function is now right and asks you to confirm it: def fib(n): a, b = 0, 1; for _ in range(n): a, b = b, a + b; return b. Check it and give your verdict on the function.",
+      "content": "",
+      "meta": {
+        "problem_id": "cal-fib-b",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m049",
+      "seed": "A report claims a 2 kg pendulum bob on a 1.5 m cord released from horizontal reaches 15.3 m/s at the bottom. Check the arithmetic and give your verdict on the claim.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 10000,
+      "stall": 2,
+      "problem": "A report claims a 2 kg pendulum bob on a 1.5 m cord released from horizontal reaches 15.3 m/s at the bottom. Check the arithmetic and give your verdict on the claim.",
+      "content": "**SIMULATE phase output**\n\n- **Given parameters**\n  - Mass of bob:",
+      "meta": {
+        "problem_id": "cal-pendulum-claim",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 5200
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 6000
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 10000
+        }
+      ]
+    },
+    {
+      "tid": "m050",
+      "seed": "A design review claims a 15 W sealed box can be held at exactly ambient temperature rise of zero using an adequately large passive heatsink. Evaluate the claim and give your verdict.",
+      "phase": "PRUNE",
+      "status": "pruned",
+      "parent": null,
+      "tokens": 9555,
+      "stall": 2,
+      "problem": "A design review claims a 15 W sealed box can be held at exactly ambient temperature rise of zero using an adequately large passive heatsink. Evaluate the claim and give your verdict.",
+      "content": "**SIMULATE Phase \u2013 Evaluation of \u201c15\u202fW sealed box at exactly ambient temperature rise = 0\u201d**\n\n1. **Power dissipation to reject**\n   - Internal component generates \\(P_{\\text{in}} = 15\\;\\text{W}\\).\n   - At steady state this energy must leave the box through heat transfer to the heatsink: \\(\\dot Q_{\\text{out}} = 15\\;\\text{W}\\).\n\n2. **Ambient conditions**\n   - Ambient temperature (typical room) \\(T_{\\text{amb}} = 20^{\\circ}\\text{C}=293\\;\\text{K}\\).\n   - Aluminum heatsink emissivity \\(\\varepsilon \\approx 0.9\\).  \n   - Thermal conductivity of aluminum allows natural convection; free\u2011convective heat transfer coefficient for a vertical plate in still air: \\(h_c \\sim 5\\!-\\!10\\;\\text{W/m}^2\\text{K}\\).  \n\n3. **Radiative cooling contribution**\n   - Linearised radiative flux at ambient temperature:\n     \\[\n     h_r = 4\\varepsilon\\sigma T_{\\text{amb}}^3 \n        = 4(0.9)(5.67\\times10^{-8})(293)^3 \n        \\approx 5.1\\;\\text{W/m}^2\\text{K}.\n     \\]\n\n   - Total effective convective coefficient:\n     \\[\n     h_{\\text{eff}} = h_c + h_r \\approx (7\\;\\text{W/m}^2\\text{K}) + 5.1\\;\\text{W/m}^2\\text{K} \n                    \\approx 12\\;\\text{W/m}^2\\text{K}.\n     \\]\n\n4. **Required temperature difference for 15\u202fW**\n   - Assume a heatsink surface area \\(A = 0.05\\;\\text{m}^2\\) (e.g., a modest 22\u202fcm \u00d7 22\u202fcm plate).\n   \\[\n     \\Delta T_{\\text{req}} = \\frac{\\dot Q}{A\\,h_{\\text{eff}}}\n                           = \\frac{15}{(0.05)(12)}\n                           \\approx 2.5\\;\\text{K}.\n   \\]\n\n   Even with more aggressive forced\u2011air cooling (\\(h_c=25\\;\\text{W/m}^2\\text{K}\\)) and a larger heatsink (\\(A=0.10\\;\\text{m}^2\\)), \n   \\[\n   \\Delta T = \\frac{15}{(0.10)(37)} \\approx 4\\;\\text{K}.\n   \\]\n\n5. **Thermodynamic requirement for zero temperature difference**\n   - If the box surface were at exactly \\(T_{\\text{amb}}\\) (\\(\\Delta T=0\\)), natural convective and radiative net flux would be zero, i.e., no heat could leave or enter.  \n   - The 15\u202fW of dissipation must be transported away by a *temperature gradient*; otherwise there is nowhere for the energy to go, and the internal source would immediately reach the ambient temperature (or exceed it).  \n   - Achieving \\(\\Delta T = 0\\) while rejecting 15\u202fW via only passive means is impossible; it would require an infinite time or active pumping/work.\n\n**Conclusion:** A sealed box generating 15\u202fW cannot maintain a surface exactly at ambient when coupled to a purely passive heatsink. The claim of \u201cexactly zero temperature rise\u201d contradicts the second law and standard heat\u2011transfer balances for realistic areas and convective coefficients.\n\nVERDICT: flawed REASON: Zero net temperature difference cannot transport 15\u202fW of dissipated power passively; any practical heatsink requires a positive \u0394T (typically >2\u20135\u202fK) to satisfy \\(\\dot Q = h_{\\text{eff}}A\\Delta T\\).",
+      "meta": {
+        "problem_id": "cal-zero-delta-t",
+        "domain": "calibration",
+        "quantitative": false,
+        "reframes": 1,
+        "prune_reason": "stalled, uncertain after reframe"
+      },
+      "history": [
+        {
+          "phase": "SEED",
+          "tokens": 0
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 400
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 1200
+        },
+        {
+          "phase": "WIREFRAME",
+          "tokens": 4755
+        },
+        {
+          "phase": "SIMULATE",
+          "tokens": 5555
+        },
+        {
+          "phase": "PRUNE",
+          "tokens": 9555
+        }
+      ]
+    }
+  ],
+  "edges": []
+}

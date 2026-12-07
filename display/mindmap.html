@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>SynthMind — Mental Map</title>
+<style>
+  body{margin:0;background:#0d1117;color:#c9d1d9;font:13px/1.35 system-ui,sans-serif}
+  #hdr{position:fixed;top:0;left:0;right:0;padding:9px 16px;background:#161b22;border-bottom:1px solid #30363d;z-index:10}
+  #hdr h1{margin:0;font-size:15px;color:#58a6ff}
+  #hdr .sub{font-size:12px;color:#8b949e}
+  #legend{position:fixed;bottom:10px;left:14px;background:#161b22cc;padding:8px 10px;border-radius:8px;font-size:11px;z-index:10;max-width:230px}
+  .lg{display:flex;align-items:center;gap:6px;margin:2px 0}
+  .dot{width:11px;height:11px;border-radius:50%;flex:none}
+  #tip{position:fixed;display:none;max-width:360px;background:#161b22;border:1px solid #30363d;padding:8px;border-radius:6px;font-size:12px;z-index:20;pointer-events:none;white-space:pre-wrap}
+  svg{display:block}
+  .phase-edge{stroke:#484f58;stroke-width:1.5}  .xedge{fill:none;stroke-opacity:.55;stroke-width:1.6}
+  .nlabel{font-size:9.5px;fill:#8b949e}
+  .tlabel{font-size:10.5px;fill:#c9d1d9}
+  circle{cursor:pointer}
+</style></head><body>
+<div id="hdr"><h1>SynthMind — Mental Map</h1><div class="sub" id="sub"></div></div>
+<div id="legend">
+  <b style="color:#58a6ff">phases</b>
+  <div class="lg"><span class="dot" style="background:#8b949e"></span>SEED</div>
+  <div class="lg"><span class="dot" style="background:#58a6ff"></span>WIREFRAME</div>
+  <div class="lg"><span class="dot" style="background:#39c5cf"></span>SIMULATE</div>
+  <div class="lg"><span class="dot" style="background:#3fb950"></span>RESOLVE</div>
+  <div class="lg"><span class="dot" style="background:#f85149"></span>PRUNE</div>
+  <div class="lg"><span class="dot" style="background:#d29922"></span>BUNDLE</div>
+  <b style="color:#58a6ff;margin-top:5px">status ring</b>
+  <div class="lg"><span class="dot" style="background:none;border:2px solid #3fb950"></span>resolved</div>
+  <div class="lg"><span class="dot" style="background:none;border:2px solid #f85149"></span>pruned</div>
+  <div class="lg"><span class="dot" style="background:none;border:2px solid #d29922"></span>bundled</div>
+  <div class="lg" style="margin-top:4px;color:#8b949e">cross-thread: analogy, conflict, bundle, parent, sim_result</div>
+</div>
+<div id="tip"></div>
+<svg id="svg"></svg>
+<script id="data" type="application/json">__MINDMAP_JSON__</script>
+<script>
+window.addEventListener('error',e=>{var s=document.getElementById('sub');if(s)s.textContent='JSERR: '+e.message+' @'+e.lineno+':'+e.colno;});
+const DATA=JSON.parse(document.getElementById('data').textContent);
+const PHASE={SEED:'#8b949e',WIREFRAME:'#58a6ff',SIMULATE:'#39c5cf',RESOLVE:'#3fb950',PRUNE:'#f85149',BUNDLE:'#d29922'};
+const STATUS={resolved:'#3fb950',pruned:'#f85149',bundled:'#d29922',resident:'#58a6ff',active:'#39c5cf'};
+const XEDGE={analogy:'#58a6ff',conflict:'#f85149',bundle:'#d29922',parent:'#8b949e',daughter:'#8b949e',sim_result:'#3fb950'};
+const svg=document.getElementById('svg'),NS='http://www.w3.org/2000/svg';
+const W=innerWidth,rowH=34,x0=215,dx=118,yTop=64;
+const threads=DATA.threads;
+const H=Math.max(innerHeight,yTop+threads.length*rowH+30);
+svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+const st=threads.filter(t=>t.status==='resolved').length,pr=threads.filter(t=>t.status==='pruned').length,bd=threads.filter(t=>t.status==='bundled').length;
+document.getElementById('sub').textContent=`${threads.length} threads · ${DATA.edges.length} cross edges · resolved ${st} · pruned ${pr} · bundled ${bd} · ${threads.reduce((a,t)=>a+(t.history?t.history.length-1:0),0)} phase transitions`;
+const pos={};
+const eg=svg.appendChild(document.createElementNS(NS,'g'));
+const ng=svg.appendChild(document.createElementNS(NS,'g'));
+const tip=document.getElementById('tip');
+function el(n,at){const e=document.createElementNS(NS,n);for(const k in at)e.setAttribute(k,at[k]);return e;}
+threads.forEach((t,i)=>{
+  const y=yTop+i*rowH;
+  const lab=el('text',{x:10,y:y+3,'class':'tlabel'});lab.textContent=t.tid;ng.appendChild(lab);
+  const seed=el('text',{x:10,y:y+15,'class':'nlabel'});seed.textContent=(t.seed||'').slice(0,26);ng.appendChild(seed);
+  const hist=t.history&&t.history.length?t.history:[{phase:t.phase,tokens:0}];
+  const pts=hist.map((h,j)=>({x:x0+j*dx,y:y,h}));
+  for(let j=0;j<pts.length-1;j++) eg.appendChild(el('line',{x1:pts[j].x,y1:pts[j].y,x2:pts[j+1].x,y2:pts[j+1].y,'class':'phase-edge'}));
+  pts.forEach((p,j)=>{
+    const last=j===pts.length-1;
+    const c=el('circle',{cx:p.x,cy:p.y,r:last?10:7.5,fill:PHASE[p.h.phase]||'#8b949e',
+      stroke:last?(STATUS[t.status]||'#8b949e'):'#0d1117','stroke-width':last?3:1.5});
+    c.addEventListener('mousemove',ev=>{tip.style.display='block';tip.style.left=(ev.clientX+14)+'px';tip.style.top=(ev.clientY+14)+'px';
+      tip.textContent=`${t.tid} [${p.h.phase}${last?'/'+t.status:''}] tok=${p.h.tokens}\nseed: ${(t.seed||'').slice(0,120)}\n${(t.content||'').slice(-300)}`;});
+    c.addEventListener('mouseleave',()=>tip.style.display='none');
+    ng.appendChild(c);
+    const pl=el('text',{x:p.x,y:p.y-13,'class':'nlabel','text-anchor':'middle'});pl.textContent=p.h.phase;ng.appendChild(pl);
+    if(last)pos[t.tid]={x:p.x,y:p.y,t};
+  }
+);
+});
+DATA.edges.forEach(e=>{
+  const a=pos[e.src],b=pos[e.dst];if(!a||!b)return;
+  const mx=(a.x+b.x)/2,my=Math.min(a.y,b.y)-26;
+  const p=el('path',{d:`M${a.x},${a.y} Q${mx},${my} ${b.x},${b.y}`,'class':'xedge',stroke:XEDGE[e.kind]||'#8b949e'});
+  if(e.kind==='analogy'||e.kind==='sim_result')p.setAttribute('stroke-dasharray','5,4');
+  eg.appendChild(p);
+});
+if(location.search.indexOf('live')>=0){setInterval(()=>location.reload(),4000);}
+</script></body></html>

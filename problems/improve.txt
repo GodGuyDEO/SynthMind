@@ -1,0 +1,13 @@
+SynthMind is a synthetic emulator of a divergent/threaded/simulative mind, built on a role-routed LLM fleet. Report its current measured state and ask for the highest-leverage improvements and optimizations.
+
+ARCHITECTURE: concurrent reasoning threads run SEED -> WIREFRAME -> SIMULATE -> RESOLVE. A Python scheduler (FleetScheduler / ActivePool / BackendPool) makes every resource decision: role routing (cheap fast model diverges, strong model converges), concurrency caps, speed-weighted sharding across heterogeneous devices, and pruning. Deterministic code decides resources; models decide intellectual content. Thread states: resident, resolved, pruned, bundled, suspended. A bias-paired auditor (harsh + lenient arms, prune only on consensus) guards the prune gate. A deterministic gate checks stated constants, relations, self-contradiction and magnitude envelopes. A meta-debugger proposes an alternative logic process when a thread stalls. A SUSPEND state incubates a would-be-pruned thread for N ticks instead of killing it.
+
+MEASURED STATE (all live, on real silicon):
+- 10-question battery across domains (diagnosis, engineering design, physics, classic puzzle, code debugging, cross-domain analogy, strategy, abstract conceptual, Fermi estimation, tradeoff), 50 neurons: baseline 36/50 resolved (72%).
+- Full stack (auditor + incubation + gate): 40/50 (80%). Gains concentrated on the weakest questions: passive-cooling 0%->40%, traffic-pipeline 20%->60%, tradeoff 40%->80%; two small regressions inside noise. Cost 1.9x tokens, 2.6x wall.
+- The deterministic gate fired once in 50 threads: precise but rarely triggered.
+- One question (passive-cooling) under three conditions: reframes=1 -> 2/3, reframes=3 -> 2/3, reframes=3 + meta-debugger -> 2/3. Not a budget or framing problem.
+- Prefill runs at 1831 tok/s, generation at 64 tok/s; re-prefilling a trace is ~2% of a phase. The serving build already has --kv-offload, --cache-type-k/v, --kv-unified, --kv-unified-per-slot, --split-mode, --cache-reuse. A llama.cpp fork for per-thread KV is pinned (PIN-001).
+- A second chassis (4x Pascal, ollama-served) runs at 11.7 tok/s with one card power-capping at 82C and 3 of 4 cards idle.
+
+QUESTION: what are the possible improvements and optimizations, ranked by leverage? For each, state what evidence would show it worked and name its failure mode. Prefer changes to the parts we own (scheduler, prompts, phases, memory) over changes to the serving layer. Judge against the mind it emulates, whose chain is: premise > logic > simple simulation > fine tune > simulate at higher resolution (apply physics, known rules, knowledge) > test against knowledge and experience > output.

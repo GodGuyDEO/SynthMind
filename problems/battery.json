@@ -1,0 +1,65 @@
+[
+  {
+    "id": "drone-vibration",
+    "domain": "diagnosis",
+    "difficulty": "medium",
+    "problem": "A multirotor drone vibrates at hover throttle, blurring the camera feed. Diagnose the cause and propose a fix via cross-domain analogy."
+  },
+  {
+    "id": "passive-cooling",
+    "domain": "engineering-design",
+    "difficulty": "medium",
+    "problem": "Design a cooling system for a sealed electronics box running 15 W in a 50 C desert, with no power available for a fan. Use only natural convection, conduction and radiation. Give the fin geometry and expected temperature rise."
+  },
+  {
+    "id": "pendulum-energy",
+    "domain": "physics",
+    "difficulty": "medium",
+    "quantitative": true,
+    "problem": "A 2 kg pendulum bob on a 1.5 m cord is released from horizontal. Find its speed at the bottom. State every governing quantity with a value and unit before using it, then check your own arithmetic."
+  },
+  {
+    "id": "three-switches",
+    "domain": "classic-puzzle",
+    "difficulty": "easy",
+    "problem": "Three switches outside a room control three incandescent bulbs inside. You may enter the room only once, and cannot see the bulbs from outside. Determine which switch controls which bulb."
+  },
+  {
+    "id": "fibonacci-bug",
+    "domain": "code-debugging",
+    "difficulty": "easy",
+    "problem": "This Python function should return the nth Fibonacci number (F(0)=0, F(1)=1) but returns wrong values for n > 1: def fib(n): a, b = 0, 1; for _ in range(n): a = b; b = a + b; return a. Find the bug and give the corrected function."
+  },
+  {
+    "id": "traffic-pipeline",
+    "domain": "cross-domain-analogy",
+    "difficulty": "hard",
+    "problem": "Explain how urban traffic congestion is structurally analogous to a stall in a CPU pipeline, then propose one fix for the traffic drawn from pipeline theory and test it against a concrete failure mode."
+  },
+  {
+    "id": "remote-tank",
+    "domain": "strategy",
+    "difficulty": "medium",
+    "problem": "You have 48 hours and $200 to instrument a remote water tank so you are alerted before it runs dry. No mains power, patchy 2G. Propose a plan, name the one component most likely to fail, and say how you would test it."
+  },
+  {
+    "id": "simulate-vs-describe",
+    "domain": "abstract-conceptual",
+    "difficulty": "hard",
+    "problem": "What distinguishes a system that SIMULATES a process from one that merely DESCRIBES it? Propose a concrete test that separates the two, and say what result would falsify your test."
+  },
+  {
+    "id": "piano-tuners",
+    "domain": "fermi-estimation",
+    "difficulty": "medium",
+    "quantitative": true,
+    "problem": "Estimate the number of piano tuners in Chicago. State every quantity you rely on with a value and unit, give the arithmetic, and say which single assumption your answer is most sensitive to."
+  },
+  {
+    "id": "cold-weather-tradeoff",
+    "domain": "tradeoff",
+    "difficulty": "hard",
+    "quantitative": true,
+    "problem": "A delivery drone fleet fails below -10 C. A larger battery fixes it but cuts payload 30%. Frame the decision as an explicit trade, quantify the break-even, and state what measurement would settle it."
+  }
+]

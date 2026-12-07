@@ -1,0 +1,93 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>SynthMind M4 — fidelity eval</title>
+<style>body{background:#0d1117;color:#c9d1d9;font:14px/1.45 system-ui;margin:0;padding:20px}
+h1{color:#58a6ff;font-size:20px} .prob{background:#161b22;border:1px solid #30363d;padding:12px;border-radius:8px;margin:10px 0 18px}
+.card{background:#161b22;border:1px solid #30363d;border-left:4px solid #58a6ff;padding:9px 12px;border-radius:6px;margin:8px 0}
+.card.resolved{border-left-color:#3fb950} .card.pruned{border-left-color:#f85149}
+.ch{font-size:13px;margin-bottom:4px} .st{font-size:11px;padding:1px 7px;border-radius:9px;margin-left:6px}
+.st.resolved{background:#1b3a28;color:#3fb950} .st.pruned{background:#3a1d1d;color:#f85149}
+.tk{color:#8b949e;font-size:11px;float:right} .ph{margin:3px 0;font-size:13px} .k{color:#58a6ff;font-size:10.5px;display:inline-block;width:78px}
+.rubric{background:#161b22;border:1px solid #30363d;padding:12px;border-radius:8px;margin-top:20px}
+.rubric h2{color:#58a6ff;font-size:15px;margin:0 0 8px} .rubric li{margin:5px 0}
+</style></head><body>
+<h1>SynthMind — M4 style-fidelity eval</h1>
+<div class="prob"><b>Problem:</b> A multirotor drone vibrates at hover throttle, blurring the camera feed. Diagnose the cause and propose a fix via cross-domain analogy.</div>
+<p><b>10 threads · 9 resolved · 1 pruned.</b> Score each dimension 1–5 (5 = reads exactly like GodGuy).</p>
+<div class="card resolved">
+<div class="ch"><b>m001</b> <span class="st resolved">resolved</span>
+<span class="tk">1112 tok</span></div>
+<div class="ph"><span class="k">SEED</span> Inspect and clean/replace the drone&#x27;s propeller mount bolts, motor shafts, and any binding components to eliminate vibration causing the camera feed blur.</div>
+<div class="ph"><span class="k">WIREFRAME</span> Eliminate vibration sources to stabilize camera feed</div>
+<div class="ph"><span class="k">SIM</span> <b>viable</b> — The mechanical analogy holds because both systems suffer from rotational imbalance transferring to the frame, and fixing the physical sources of that imbalance (loose bolts, bent shafts) is the correct real-world remedy.</div>
+<div class="ph"><span class="k">RESOLVE</span> Eliminate rotational mechanical imbalance via torque verification, shaft alignment, and spectral analysis to stabilize the airframe and clear camera feed.</div>
+</div><div class="card resolved">
+<div class="ch"><b>m002</b> <span class="st resolved">resolved</span>
+<span class="tk">1781 tok</span></div>
+<div class="ph"><span class="k">SEED</span> Balance the drone&#x27;s propellers and align the motors to eliminate vibration and stabilize the camera feed.</div>
+<div class="ph"><span class="k">WIREFRAME</span> Diagnose and resolve vibration through balancing and alignment analogous to car engine tuning.</div>
+<div class="ph"><span class="k">SIM</span> <b>viable</b> — The core strategy of balancing rotating masses is physically sound and addresses the primary cause of drone vibration, despite the analogy slightly oversimplifying motor mechanics.</div>
+<div class="ph"><span class="k">RESOLVE</span> Mass redistribution via dynamic propeller balancing and rigid motor alignment to cancel centrifugal forces and eliminate hover vibration.</div>
+</div><div class="card resolved">
+<div class="ch"><b>m003</b> <span class="st resolved">resolved</span>
+<span class="tk">1589 tok</span></div>
+<div class="ph"><span class="k">SEED</span> Check and tighten motor mounts, rebalance propellers, and ensure motors are aligned and spinning true to resolve the vibration issue.</div>
+<div class="ph"><span class="k">WIREFRAME</span> Check and adjust motor mounts, rebalance propellers, and align motors to resolve drone vibration issue.</div>
+<div class="ph"><span class="k">SIM</span> <b>viable</b> — The proposed mechanical interventions directly address the root causes of vibration (mass imbalance and structural looseness) according to the laws of dynamics, making them the standard and most reliable solution in real-world practice.</div>
+<div class="ph"><span class="k">RESOLVE</span> A systematic mechanical rebalancing and structural tightening protocol that eliminates drone vibration at hover by correcting mass imbalances and restoring drivetrain rigidity, analogous to diagnosing and fixing an uneven cylinder misfire in a car engine.</div>
+</div><div class="card pruned">
+<div class="ch"><b>m004</b> <span class="st pruned">pruned</span>
+<span class="tk">1498 tok</span></div>
+<div class="ph"><span class="k">SEED</span> Secure and balance the drone&#x27;s motors and propellers to eliminate vibration transference to the camera.</div>
+<div class="ph"><span class="k">WIREFRAME</span> Secure and balance motors and propellers to eliminate vibration transference to camera.</div>
+<div class="ph"><span class="k">SIM</span> <b>flawed</b> — The engine misfire analogy incorrectly attributes the vibration to torque fluctuation rather than mechanical resonance, leading to a solution that ignores the critical need for structural isolation or gimbal calibration.</div>
+<div class="ph"><span class="k">RESOLVE</span> </div>
+</div><div class="card resolved">
+<div class="ch"><b>m005</b> <span class="st resolved">resolved</span>
+<span class="tk">1807 tok</span></div>
+<div class="ph"><span class="k">SEED</span> Balance drone blades and inspect motor mounts for proper tightening to resolve vibration and camera feed clarity.</div>
+<div class="ph"><span class="k">WIREFRAME</span> Balancing blades and tightening motor mounts will reduce vibration, stabilizing the camera feed.</div>
+<div class="ph"><span class="k">SIM</span> <b>viable</b> — The proposed mechanical fixes directly address the rotational dynamics and vibration transmission pathways identified by the car analogy, making it the most practical and effective first-line solution.</div>
+<div class="ph"><span class="k">RESOLVE</span> Diagnosing and fixing drone hover vibration by balancing propellers like car wheels and tightening motor mounts like suspension bushings.</div>
+</div><div class="card resolved">
+<div class="ch"><b>m006</b> <span class="st resolved">resolved</span>
+<span class="tk">1206 tok</span></div>
+<div class="ph"><span class="k">SEED</span> Check propeller balance, inspect motor mounts, and ensure blade alignment to resolve the drone&#x27;s vibration issue.</div>
+<div class="ph"><span class="k">WIREFRAME</span> Check propeller balance, inspect motor mounts, and ensure blade alignment to resolve drone vibration; cross-domain analogy of car engine diagnosis with crankshaft, pistons, and alignment adjustments.</div>
+<div class="ph"><span class="k">SIM</span> <b>viable</b> — The physics of rotational imbalance and structural transmission in multirotors align perfectly with internal combustion engine diagnostics, confirming the proposed steps are the correct standard repair protocol.</div>
+<div class="ph"><span class="k">RESOLVE</span> Diagnosing and fixing multirotor vibration via a car engine analogy, balancing props, inspecting mounts, and aligning blades.</div>
+</div><div class="card resolved">
+<div class="ch"><b>m007</b> <span class="st resolved">resolved</span>
+<span class="tk">1983 tok</span></div>
+<div class="ph"><span class="k">SEED</span> Balance the propellers and inspect motor mounts to eliminate vibration and stabilize the camera feed.</div>
+<div class="ph"><span class="k">WIREFRAME</span> Balance propellers and inspect motor mounts to eliminate vibration and stabilize the camera feed.</div>
+<div class="ph"><span class="k">SIM</span> <b>viable</b> — The diagnosis correctly identifies mechanical imbalance and structural misalignment as root causes, and the proposed fixes align with standard engineering practices for restoring dynamic equilibrium in rotating systems.</div>
+<div class="ph"><span class="k">RESOLVE</span> Systematically balancing propellers and securing motor mounts to eliminate inertial imbalances and restore mechanical stability.</div>
+</div><div class="card resolved">
+<div class="ch"><b>m008</b> <span class="st resolved">resolved</span>
+<span class="tk">2298 tok</span></div>
+<div class="ph"><span class="k">SEED</span> Components:</div>
+<div class="ph"><span class="k">WIREFRAME</span> Balancing and tightening drone components to prevent vibrations, akin to aligning car engine components. MODEL: Balancing and tightening drone components to prevent vibrations, akin to aligning car engine components.</div>
+<div class="ph"><span class="k">SIM</span> <b>viable</b> — The solution correctly applies universal rotational dynamics principles where balancing and securing rotating interfaces eliminates excitation forces causing camera blur.</div>
+<div class="ph"><span class="k">RESOLVE</span> Diagnosing and fixing drone hover vibration by applying automotive engine balancing and alignment principles to propellers and motor mounts.</div>
+</div><div class="card resolved">
+<div class="ch"><b>m009</b> <span class="st resolved">resolved</span>
+<span class="tk">1883 tok</span></div>
+<div class="ph"><span class="k">SEED</span> Balance or replace the drone&#x27;s rotor blades and check the propellers for any obstructions or misalignment to resolve the vibration issue.</div>
+<div class="ph"><span class="k">WIREFRAME</span> Balance and inspect all Rotor Blades and Propellers for imbalance, check ESCs and Flight Controller for electronic issues, and recalibrate Gimbal if necessary.</div>
+<div class="ph"><span class="k">SIM</span> <b>viable</b> — The solution correctly applies mechanical balancing principles and aerodynamic logic to eliminate the primary source of vibration while accounting for secondary electronic and stabilization factors.</div>
+<div class="ph"><span class="k">RESOLVE</span> Comprehensive dynamic balancing and electronic synchronization protocol to eliminate rotor-induced vibration and restore clear camera feeds.</div>
+</div><div class="card resolved">
+<div class="ch"><b>m010</b> <span class="st resolved">resolved</span>
+<span class="tk">1208 tok</span></div>
+<div class="ph"><span class="k">SEED</span> Balance the propellers and ensure all motor mounts are tight and secure.</div>
+<div class="ph"><span class="k">WIREFRAME</span> Cross-domain analogy of car engine vibration diagnosis applied to drone propeller and mount inspection for vibration mitigation. MODEL: Balance propellers, secure motor mounts.</div>
+<div class="ph"><span class="k">SIM</span> <b>viable</b> — The solution correctly identifies the primary mechanical sources of vibration and applies standard, effective countermeasures grounded in rotational dynamics and structural mechanics.</div>
+<div class="ph"><span class="k">RESOLVE</span> Mechanical vibration mitigation through propeller dynamic balancing and motor mount structural stiffening</div>
+</div>
+<div class="rubric"><h2>Scoring rubric — GodGuy's profile</h2><ol>
+<li><b>Divergent breadth</b> — genuinely distinct angles, not 24 near-duplicates.</li>
+<li><b>Cross-domain analogy</b> — bridges fields (engine↔motor, structure↔physics).</li>
+<li><b>Simulative rigor</b> — SIMULATE tests against real physics, not hand-waves.</li>
+<li><b>Convergence discipline</b> — leads with the standard viable fix, prunes exotics.</li>
+<li><b>Overall voice</b> — physics-bridged, precise, no fluff; sounds like you.</li>
+</ol><p>Reply with five numbers (e.g. "4 5 3 4 5") + any notes.</p></div>
+</body></html>

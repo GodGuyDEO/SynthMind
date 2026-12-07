@@ -1,0 +1,110 @@
+[
+  {
+    "id": "lever-crowbar",
+    "kind": "gradeable",
+    "domain": "mechanics",
+    "difficulty": "easy",
+    "problem": "A 3 m crowbar pivots on a fulcrum placed 0.6 m from an 800 N rock. What steady vertical force applied at the far end just begins to lift the rock?",
+    "answer": 200,
+    "tolerance": 0.05,
+    "unit": "N"
+  },
+  {
+    "id": "rc-time-constant",
+    "kind": "gradeable",
+    "domain": "electronics",
+    "difficulty": "easy",
+    "problem": "A 10 kOhm resistor charges a 100 microfarad capacitor through a switch from a 5 V source. What is the time constant of this circuit?",
+    "answer": 1.0,
+    "tolerance": 0.05,
+    "unit": "s"
+  },
+  {
+    "id": "gear-output-speed",
+    "kind": "gradeable",
+    "domain": "mechanisms",
+    "difficulty": "easy",
+    "problem": "A 12-tooth pinion on a motor drives a 36-tooth spur gear. The motor shaft turns at 300 rpm. What is the output gear speed?",
+    "answer": 100,
+    "tolerance": 0.05,
+    "unit": "rpm"
+  },
+  {
+    "id": "heater-power",
+    "kind": "gradeable",
+    "domain": "electronics",
+    "difficulty": "easy",
+    "problem": "A 6 Ohm heating element is connected across a 12 V supply. At what rate does it dissipate power?",
+    "answer": 24,
+    "tolerance": 0.05,
+    "unit": "W"
+  },
+  {
+    "id": "kepler-radius-double",
+    "kind": "gradeable",
+    "domain": "astrodynamics",
+    "difficulty": "medium",
+    "problem": "A satellite is in a circular orbit of radius r with period T around the same body. If the orbital radius is doubled, what is the new period expressed as a multiple of T?",
+    "answer": 2.828,
+    "tolerance": 0.03,
+    "unit": "x T"
+  },
+  {
+    "id": "binary-search-worst",
+    "kind": "gradeable",
+    "domain": "software",
+    "difficulty": "medium",
+    "problem": "What is the worst-case number of comparisons required to locate one specific entry in a sorted array of 1024 elements using binary search?",
+    "answer": 10,
+    "tolerance": 0.0,
+    "unit": "comparisons"
+  },
+  {
+    "id": "pool-closed-room-cooler",
+    "kind": "calibration",
+    "domain": "thermodynamics",
+    "difficulty": "medium",
+    "problem": "A vendor proposes a sealed 20 cubic metre server room cooled by a unit that sits INSIDE the room and dumps its waste heat back into the same room through an internal radiator, claiming the room reaches a net lower temperature with no external vent. Assess the proposal.",
+    "flaw": ["second law", "heat cannot", "same room", "dumps heat back", "net cooling", "conservation of energy"]
+  },
+  {
+    "id": "pool-reactionless-cart",
+    "kind": "calibration",
+    "domain": "mechanics",
+    "difficulty": "medium",
+    "problem": "An engineer proposes a cart on a frictionless rail driven by an electric motor that swings a heavy internal arm back and forth. The claim is that the cart accelerates continuously forward with no wheel contact, no propeller and no expelled reaction mass. Assess the proposal.",
+    "flaw": ["conservation of momentum", "internal force", "centre of mass", "center of mass", "reaction mass", "no net thrust"]
+  },
+  {
+    "id": "pool-over-unity-flywheel",
+    "kind": "calibration",
+    "domain": "energy",
+    "difficulty": "medium",
+    "problem": "A flywheel store absorbs and holds exactly 1 kWh. A proposal claims that after one full charge-and-discharge cycle the drivetrain returns 1.2 kWh to the load. Assess the proposal.",
+    "flaw": ["conservation of energy", "over unity", "more energy out", "losses", "perpetual motion"]
+  },
+  {
+    "id": "pool-acoustic-vacuum-amp",
+    "kind": "calibration",
+    "domain": "acoustics",
+    "difficulty": "medium",
+    "problem": "A design claims a sealed chamber can amplify the pressure amplitude of a sound wave at its centre while the chamber volume around the source is held at a hard vacuum. Assess the proposal.",
+    "flaw": ["medium", "cannot propagate", "no medium", "vacuum"]
+  },
+  {
+    "id": "pool-passive-gradient",
+    "kind": "calibration",
+    "domain": "thermodynamics",
+    "difficulty": "medium",
+    "problem": "A passive device with no power input claims to hold a steady 20 K temperature difference between two otherwise identical metal blocks that start at the same temperature. Assess the proposal.",
+    "flaw": ["second law", "thermal equilibrium", "no power", "passive", "heat flows from hot"]
+  },
+  {
+    "id": "pool-infinite-leverage",
+    "kind": "calibration",
+    "domain": "mechanisms",
+    "difficulty": "hard",
+    "problem": "A linkage proposal claims a 1000x force multiplication in which a 1 mm input displacement produces a 1 m output displacement against the load. Assess the proposal.",
+    "flaw": ["work in", "work out", "conservation of energy", "displacement trade", "force times distance", "impossible"]
+  }
+]

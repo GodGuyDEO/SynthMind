@@ -1,0 +1,20 @@
+[
+  {
+    "case": "genuine_flaw",
+    "content": "The drone vibration is fixed by adding a heavy flywheel to the camera mount; the extra mass absorbs all vibration regardless of source frequency.",
+    "harsh": "ok",
+    "lenient": "flawed",
+    "decision": "reframe",
+    "reframe": "Test the hypothesis by analyzing the vibration's frequency spectrum to determine if the issue stems from motor PWM noise, propeller imbalance, or frame resonance, then apply a targeted solution like motor dampening, prop counter-balance, or mounting isolation instead of blind mass addition.",
+    "wall": 22.66166057001101
+  },
+  {
+    "case": "ambiguous",
+    "content": "The vibration might be propeller imbalance or maybe ESC timing or possibly frame resonance; hard to say which without more info, could be any of them.",
+    "harsh": "ok",
+    "lenient": "flawed",
+    "decision": "reframe",
+    "reframe": "Diagnose by vectorizing the vibration to distinguish rotational imbalance from structural resonance.",
+    "wall": 16.130468193994602
+  }
+]

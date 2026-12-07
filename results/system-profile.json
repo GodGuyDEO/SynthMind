@@ -1,0 +1,28 @@
+{
+  "host": "debian-host",
+  "cpu_model": "Intel(R) Xeon(R) CPU E5-2699 v4 @ 2.20GHz",
+  "cpu_threads": 88,
+  "ram_gb": 251.8,
+  "gpus": [
+    {
+      "index": 0,
+      "name": "NVIDIA GeForce RTX 2080 Ti",
+      "mem_mib": 6855,
+      "util": 2,
+      "power_w": 52.74,
+      "temp_c": 42.0
+    },
+    {
+      "index": 1,
+      "name": "NVIDIA GeForce RTX 2080 Ti",
+      "mem_mib": 6200,
+      "util": 0,
+      "power_w": 21.53,
+      "temp_c": 36.0
+    }
+  ],
+  "package_temp_c": 37.0,
+  "load1": 6.51,
+  "backends": [],
+  "notes": []
+}

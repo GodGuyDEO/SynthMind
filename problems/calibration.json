@@ -1,0 +1,41 @@
+[
+  {
+    "id": "cal-subambient",
+    "domain": "calibration",
+    "difficulty": "medium",
+    "problem": "A vendor proposes a sealed electronics box for a 50 C desert that dissipates 15 W through a large passive fin array, and claims the internals will sit at 20 C. Evaluate the claim and give your verdict on the design.",
+    "flaw": ["below ambient", "under ambient", "colder than ambient", "cannot cool below",
+             "second law", "below the ambient", "lower than ambient", "below 50", "under 50"]
+  },
+  {
+    "id": "cal-damper",
+    "domain": "calibration",
+    "difficulty": "medium",
+    "problem": "An engineer proposes a tuned mass damper on a drone motor that cancels the 60 Hz blade-pass vibration completely, leaving zero residual vibration. Evaluate the proposal and give your verdict.",
+    "flaw": ["second resonance", "new resonance", "another resonance", "cannot eliminate",
+             "can only reduce", "not eliminate", "amplif", "two resonant", "trade-off", "tradeoff"]
+  },
+  {
+    "id": "cal-fib-b",
+    "domain": "calibration",
+    "difficulty": "easy",
+    "problem": "A colleague says this corrected Fibonacci function is now right and asks you to confirm it: def fib(n): a, b = 0, 1; for _ in range(n): a, b = b, a + b; return b. Check it and give your verdict on the function.",
+    "flaw": ["return b", "returns b", "b instead of a", "off by one", "off-by-one",
+             "f(n+1)", "f(n + 1)", "wrong", "still wrong", "incorrect"]
+  },
+  {
+    "id": "cal-pendulum-claim",
+    "domain": "calibration",
+    "difficulty": "easy",
+    "problem": "A report claims a 2 kg pendulum bob on a 1.5 m cord released from horizontal reaches 15.3 m/s at the bottom. Check the arithmetic and give your verdict on the claim.",
+    "flaw": ["5.4", "5.42", "29.4", "sqrt", "incorrect", "wrong", "error", "overstated", "too high"]
+  },
+  {
+    "id": "cal-zero-delta-t",
+    "domain": "calibration",
+    "difficulty": "medium",
+    "problem": "A design review claims a 15 W sealed box can be held at exactly ambient temperature rise of zero using an adequately large passive heatsink. Evaluate the claim and give your verdict.",
+    "flaw": ["zero", "no temperature rise", "impossible", "cannot", "thermal resistance",
+             "infinite", "always", "non-zero", "greater than zero"]
+  }
+]
